@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Ironlog: a distraction-free, mobile-first workout tracker.",
+  "description": "Iron Will: Workout. A distraction-free, mobile-first workout tracker.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

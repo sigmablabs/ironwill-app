@@ -75,7 +75,7 @@ actions({
     try {
       d = JSON.parse($<HTMLTextAreaElement>('#backupText').value);
       if (!d || d.ironlog !== 1 || !Array.isArray(d.workouts)) throw new Error('not a backup');
-    } catch { toast('That text is not an Ironlog backup'); return; }
+    } catch { toast('That text is not an Iron Will backup'); return; }
     ask('Restore backup?', `This replaces your log with ${d.workouts.length} workouts from the backup.`, 'Restore', () => restore(d), false);
   },
 });

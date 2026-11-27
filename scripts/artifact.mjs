@@ -15,7 +15,7 @@ if (!title) throw new Error('dist/index.html has no <title>');
 
 const parts = [
   title,
-  ...(head.match(/<meta name="claude:[^>]*>/g) ?? []),
+  ...(head.match(/<meta name="(claude:[^"]*|apple-mobile-web-app-title)"[^>]*>/g) ?? []),
   ...(head.match(/<link\b[^>]*>/g) ?? []),
   ...(head.match(/<style\b[^>]*>[\s\S]*?<\/style>/g) ?? []),
   body.replace(scriptRe, '').trim(),

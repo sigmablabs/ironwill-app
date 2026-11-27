@@ -1,4 +1,4 @@
-# Ironlog
+# Iron Will: Workout
 
 A distraction-free, mobile-first workout tracker.
 

@@ -26,7 +26,7 @@ async function openShare(id: string) {
         <button class="btn primary block" data-act="share-copy">Copy link</button>
         ${canNativeShare() ? '<button class="btn soft block" data-act="share-native">Share…</button>' : ''}
       </div>
-      ${window.claude ? '<p class="muted small" style="margin:0">The person you send it to needs access to Ironlog to open the link.</p>' : ''}
+      ${window.claude ? '<p class="muted small" style="margin:0">The person you send it to needs access to Iron Will to open the link.</p>' : ''}
     </div></div>`);
 }
 
@@ -62,7 +62,7 @@ function openPasteSheet() {
 
 async function importFromText(text: string, quiet = false) {
   const token = findShareToken(text);
-  if (!token) { if (!quiet) toast('That isn’t an Ironlog routine link'); return; }
+  if (!token) { if (!quiet) toast('That isn’t an Iron Will routine link'); return; }
   try { openImport(await decodeTemplate(token), token); }
   catch { if (!quiet) toast('This routine link is incomplete or damaged. Ask for a new one.'); }
 }
@@ -86,7 +86,7 @@ function openImport(t: SharedTemplate, token: string) {
         <button class="btn plain block" data-act="import-dismiss">Not now</button>
       </div>
       ${isStandalone() ? '' : `<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
-        <span class="small"><b>Use Ironlog from your home screen?</b> Links open in the browser, which keeps separate data. Copy this link, open Ironlog from your home screen, and tap <b>Add from link</b>.</span>
+        <span class="small"><b>Use Iron Will from your home screen?</b> Links open in the browser, which keeps separate data. Copy this link, open Iron Will from your home screen, and tap <b>Add from link</b>.</span>
         <button class="btn plain sm" data-act="share-copy" style="align-self:flex-start">Copy link</button>
       </div>`}
     </div></div>`);
@@ -154,7 +154,7 @@ actions({
       .catch(() => { selectLink(); toast('Select the link and copy it'); });
   },
   'share-native': () => {
-    navigator.share({ title: 'Ironlog routine', url: link }).catch(err => {
+    navigator.share({ title: 'Iron Will routine', url: link }).catch(err => {
       if ((err as DOMException)?.name !== 'AbortError') { selectLink(); toast('Sharing is unavailable here. Copy the link instead.'); }
     });
   },
