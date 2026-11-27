@@ -1,9 +1,9 @@
 /* Exercises tab, exercise detail (demo, records, history) and custom exercise creation. */
-import { PARTS } from '../data/exercises';
+import { EXINFO, PARTS } from '../data/exercises';
 import { demoHtml, startDemo, toggleDemo } from '../demo/player';
 import { S, allEx, conv, exById, touch, unit } from '../state';
 import { bestSet, finished, setLabel, setRm, workSets } from '../stats';
-import type { SetEntry, Workout } from '../types';
+import type { ExerciseInfo, SetEntry, Workout } from '../types';
 import { $, $$, dateLabel, esc, fmtNum, ic, uid } from '../util';
 import { actions, onInput } from './actions';
 import { renderView } from './app';
@@ -25,7 +25,7 @@ export function viewExercises() {
 interface HistRow { w: Workout; sets: SetEntry[]; rm: number }
 
 function openExercise(id: string) {
-  const e = exById(id);
+  const e = exById(id), info = EXINFO.get(id);
   const hist: HistRow[] = [];
   for (const w of finished().slice().reverse()) {
     const it = w.items.find(i => i.ex === id);
@@ -42,7 +42,9 @@ function openExercise(id: string) {
     <div class="sheet-head"><button class="iconbtn" data-act="close2" aria-label="Close">${ic('back')}</button><div class="mid"><b>${esc(e.name)}</b></div><span style="width:44px"></span></div>
     <div class="sheet-body"><div class="wrap">
       <div class="muted">${esc(e.part)}${e.equip ? ' · ' + esc(e.equip) : ''}</div>
-      ${demoHtml(id)}
+      ${info ? targetLine(info) : ''}
+      ${demoHtml(id, !info)}
+      ${info ? guideHtml(info) : ''}
       ${hist.length ? `
         <div class="big"><div><b>${bestRm ? fmtNum(bestRm) : '–'}</b><span>Est. 1RM</span></div><div><b>${heaviest ? fmtNum(heaviest) : '–'}</b><span>Top ${unit()}</span></div><div><b>${bestReps}</b><span>Most reps</span></div></div>
         ${hist.length > 1 && bestRm ? `<div class="card" style="padding:12px"><h2 style="margin-bottom:6px">Est. 1RM over time</h2>${spark(hist.map(h => h.rm))}</div>` : ''}
@@ -53,6 +55,26 @@ function openExercise(id: string) {
       ${id.startsWith('c-') ? `<button class="btn danger block" data-act="ex-del" data-id="${id}">${ic('trash')}Delete custom exercise</button>` : ''}
     </div></div>`);
   startDemo(id, sheets.s2);
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function targetLine(info: ExerciseInfo) {
+  const also = info.secondary.filter(m => m.toLowerCase() !== info.target.toLowerCase());
+  return `<div class="targets">Targets <b>${esc(cap(info.target))}</b>${also.length ? ` · also ${esc(also.join(', '))}` : ''}</div>`;
+}
+
+/** Written guidance from the imported library: steps first, cues and mistakes on demand. */
+function guideHtml(info: ExerciseInfo) {
+  const list = (items: string[]) => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<div class="card guide">
+    <h2>How to do it</h2>
+    <ol>${info.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    ${info.cues.length ? `<details><summary>Form cues</summary>${list(info.cues)}</details>` : ''}
+    ${info.mistakes.length ? `<details><summary>Common mistakes</summary>${list(info.mistakes)}</details>` : ''}
+    ${info.breathing ? `<p class="breath"><b>Breathing</b> ${esc(info.breathing)}</p>` : ''}
+    <p class="credit">Guide from ${esc(info.source)}</p>
+  </div>`;
 }
 
 function spark(vals: number[]) {

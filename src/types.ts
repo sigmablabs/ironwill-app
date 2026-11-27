@@ -10,6 +10,18 @@ export interface Exercise {
   equip: string;
 }
 
+/** Written guidance from the imported exercise library. */
+export interface ExerciseInfo {
+  target: string;
+  secondary: string[];
+  steps: string[];
+  cues: string[];
+  mistakes: string[];
+  breathing: string;
+  /** Credit line for where the guide comes from. */
+  source: string;
+}
+
 export interface SetEntry {
   w: number | null;
   r: number | null;

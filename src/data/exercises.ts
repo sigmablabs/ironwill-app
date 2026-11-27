@@ -1,7 +1,9 @@
-import type { Exercise, Template } from '../types';
+import type { Exercise, ExerciseInfo, Template } from '../types';
 import { slug } from '../util';
+import everkinetic from './everkinetic.json';
+import exdb from './exdb.json';
 
-export const PARTS = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'] as const;
+export const PARTS = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core', 'Cardio'] as const;
 
 const RAW: [name: string, part: string, equip: string][] = [
   ['Bench Press', 'Chest', 'Barbell'], ['Incline Bench Press', 'Chest', 'Barbell'], ['Dumbbell Bench Press', 'Chest', 'Dumbbell'],
@@ -24,7 +26,34 @@ const RAW: [name: string, part: string, equip: string][] = [
   ['Russian Twist', 'Core', 'Bodyweight'], ['Crunch', 'Core', 'Bodyweight'], ['Pallof Press', 'Core', 'Cable'],
 ];
 
-export const LIB: Exercise[] = RAW.map(([name, part, equip]) => ({ id: slug(name), name, part, equip }));
+/* Imported library (scripts/import-exdb.mjs). Entries marked `ours` add instructions to one of the
+   exercises above; the rest are new exercises. */
+interface ExdbItem { id: string; ours?: boolean; n: string; p: string; e: string; t: string; s2: string[]; st: string[]; fc: string[]; cm: string[]; br: string }
+const DB = exdb as { source: string; items: ExdbItem[] };
+export const EXDB_SOURCE = DB.source;
+
+/* Everkinetic drawings (scripts/import-everkinetic.mjs), one SVG per exercise in public/ek/.
+   Entries with a name are new exercises; the rest add a drawing to an existing one. */
+interface EkItem { id: string; n?: string; p?: string; e?: string; t: string; s2: string[]; st: string[] }
+const EK = everkinetic as { source: string; items: EkItem[] };
+export const EK_SOURCE = EK.source;
+/** Exercises with a two-position drawing at ek/<id>.svg. */
+export const DRAWINGS: ReadonlySet<string> = new Set(EK.items.map(x => x.id));
+
+export const LIB: Exercise[] = RAW.map(([name, part, equip]) => ({ id: slug(name), name, part, equip }))
+  .concat(DB.items.filter(x => !x.ours).map(x => ({ id: x.id, name: x.n, part: x.p, equip: x.e })))
+  .concat(EK.items.filter(x => x.n).map(x => ({ id: x.id, name: x.n!, part: x.p!, equip: x.e! })));
+
+/** Written guidance for an exercise. Free Exercise DB's is fuller (cues, mistakes, breathing), so it
+    wins; Everkinetic's steps fill in where it has none. */
+export const EXINFO: ReadonlyMap<string, ExerciseInfo> = new Map<string, ExerciseInfo>([
+  ...EK.items.filter(x => x.st.length).map((x): [string, ExerciseInfo] => [x.id, {
+    target: x.t, secondary: x.s2, steps: x.st, cues: [], mistakes: [], breathing: '', source: 'Everkinetic, CC BY-SA 4.0',
+  }]),
+  ...DB.items.map((x): [string, ExerciseInfo] => [x.id, {
+    target: x.t, secondary: x.s2, steps: x.st, cues: x.fc, mistakes: x.cm, breathing: x.br, source: 'Free Exercise DB, MIT License',
+  }]),
+]);
 
 /** Example templates, shown until the user edits or deletes them. */
 export const SAMPLE_TEMPLATES: Template[] = ([

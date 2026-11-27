@@ -1,7 +1,9 @@
 import { Cloud } from '../cloud';
 import { S, normalizeTemplates, touch, unit } from '../state';
 import type { State, Unit, Workout } from '../types';
-import { $, clock, ic } from '../util';
+import { EK_SOURCE, EXDB_SOURCE } from '../data/exercises';
+import EXDB_LICENSE from '../data/exdb-LICENSE.txt?raw';
+import { $, clock, esc, ic } from '../util';
 import { actions } from './actions';
 import { renderAll, renderView } from './app';
 import { renderLive } from './live';
@@ -23,6 +25,11 @@ function openSettings() {
       <div class="row"><button class="btn plain sm" data-act="backup-copy">Copy backup</button><button class="btn plain sm" data-act="backup-load">Restore from text</button></div>
       <textarea class="text" id="backupText" placeholder="Paste a backup here, then tap Restore from text" style="margin-top:10px"></textarea>
       <p class="buildinfo">Version built ${buildLabel()}. To get the newest version, pull down from the top of any tab.</p>
+      <details class="credits"><summary>Credits</summary>
+        <p class="muted small">Exercise illustrations and some step-by-step guides are from <a href="${esc(EK_SOURCE)}" target="_blank" rel="noopener">Everkinetic</a> by Greg Priday (everkinetic.com), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The drawings were changed: background removed, recolored, and each pair combined into one animation. The changed drawings are shared under the same license.</p>
+        <p class="muted small">Exercise names, target muscles and written guides (steps, form cues, common mistakes, breathing) come from <a href="${esc(EXDB_SOURCE)}" target="_blank" rel="noopener">Free Exercise DB with Videos</a>, used under the MIT License:</p>
+        <pre>${esc(EXDB_LICENSE)}</pre>
+      </details>
     </div></div>`);
 }
 

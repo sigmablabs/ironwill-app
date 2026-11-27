@@ -5,7 +5,7 @@ A distraction-free, mobile-first workout tracker.
 - Log sets with weight, reps and the previous session's numbers, with a rest timer after each set
 - Routines with planned kg and reps per set (Push / Pull / Legs examples included), shareable as links
 - History with duration, volume and PRs
-- 60 built-in exercises with animated form demos and cues, plus custom exercises
+- 503 built-in exercises, 496 with written guides (steps, plus form cues and common mistakes for most); 268 have two-position illustrated demos, and the rest of the original 58 keep stick-figure animations. Custom exercises too.
 - kg / lb, light and dark themes
 
 Vanilla TypeScript with Vite. No UI framework: screens render HTML strings and controls use `data-act` attributes. In code, routines are called templates (`Template`, `src/ui/templates.ts`).
@@ -55,3 +55,17 @@ Add a pose pair to `PAT` in `src/demo/patterns.ts` (or reuse one), then map the 
 ## Data
 
 Data is saved in the browser's local storage. When the page runs as a Claude artifact it also syncs to the viewer's account, privately under `data/users/<id>/`.
+
+## Credits
+
+Exercise names, categories, target muscles and written guides are imported from
+[free-exercise-db-with-videos](https://github.com/harshvishu/free-exercise-db-with-videos)
+(MIT License, Copyright (c) 2026 Arham Wani) by `npm run import:exdb`, pinned to commit `8df685f`.
+The license text ships in `src/data/exdb-LICENSE.txt` and is shown under Settings → Credits.
+The project's demo videos are not included: its video host returns 401 for every file.
+
+Exercise illustrations (`public/ek/`) and some guides come from [Everkinetic](https://github.com/everkinetic/data)
+by Greg Priday, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), imported by
+`npm run import:everkinetic` from commit `6f3ce86`. The drawings are modified (white background removed,
+lines recolored to follow the theme, start and end positions combined into one SVG) and remain under
+CC BY-SA 4.0. The license text ships in `src/data/everkinetic-LICENSE.md`.

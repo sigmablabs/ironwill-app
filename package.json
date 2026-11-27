@@ -8,7 +8,9 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && node scripts/artifact.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "import:exdb": "node scripts/import-exdb.mjs",
+    "import:everkinetic": "node scripts/import-everkinetic.mjs"
   },
   "devDependencies": {
     "typescript": "~5.6",

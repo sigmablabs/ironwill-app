@@ -1,14 +1,20 @@
 /* Exercise list rendering shared by the Exercises tab and the picker. */
-import { PARTS } from '../data/exercises';
+import { EXINFO, PARTS } from '../data/exercises';
 import { allEx } from '../state';
 import { finished } from '../stats';
 import type { Exercise } from '../types';
 import { esc, ic } from '../util';
 
+/** Search also finds exercises by target or secondary muscle ("glutes", "lats"). */
+function matchesMuscle(id: string, q: string) {
+  const info = EXINFO.get(id);
+  return !!info && (info.target.toLowerCase().includes(q) || info.secondary.some(m => m.toLowerCase().includes(q)));
+}
+
 export function filteredEx(q: string, part: string): Exercise[] {
   q = q.trim().toLowerCase();
   return allEx()
-    .filter(e => (!part || e.part === part) && (!q || e.name.toLowerCase().includes(q) || e.equip.toLowerCase().includes(q)))
+    .filter(e => (!part || e.part === part) && (!q || e.name.toLowerCase().includes(q) || e.equip.toLowerCase().includes(q) || matchesMuscle(e.id, q)))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
