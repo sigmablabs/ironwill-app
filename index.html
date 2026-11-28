@@ -78,6 +78,33 @@ h1 span { color: var(--accent); }
 .ai { font-size: 14px; color: var(--secondary); line-height: 1.5; }
 .ai b { color: var(--fg); font-weight: 600; }
 .embed { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
+/* The phone plays the chat: typed message, the AI thinking, its reply, the log page. Without JS
+   (no data-stage) or with reduced motion, it is the finished conversation. Every piece keeps its
+   place while hidden, so nothing around the phone moves. */
+.ai-slot { position: relative; }
+.thinking { position: absolute; inset: 0 auto auto 0; display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .25s; }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: dot 1s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.screen[data-stage] .me, .screen[data-stage] .ai, .screen[data-stage] .embed { opacity: 0; transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.screen[data-stage] .me { transform: translateY(8px) scale(.96); transform-origin: right bottom; }
+.screen[data-stage] .embed { transform: translateY(24px); }
+.screen[data-stage="2"] .me, .screen[data-stage="3"] .me, .screen[data-stage="4"] .me, .screen[data-stage="5"] .me { opacity: 1; transform: none; }
+.screen[data-stage="3"] .thinking { opacity: 1; }
+.screen[data-stage="4"] .ai, .screen[data-stage="5"] .ai { opacity: 1; }
+.screen[data-stage="5"] .embed { opacity: 1; transform: none; }
+.screen[data-stage="0"] .me, .screen[data-stage="0"] .ai, .screen[data-stage="0"] .embed { transition: opacity .4s; }
+.composer { display: flex; align-items: center; margin: 0 12px 12px; min-height: 42px; padding: 6px 6px 6px 14px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 22px; font-size: 14px; color: var(--fg); }
+.composer .ph { color: var(--dim); }
+.composer.has-text .ph { display: none; }
+.caret { width: 1.5px; height: 17px; margin-left: 1px; background: var(--accent); opacity: 0; }
+.composer.focus .caret { animation: blink 1s steps(1) infinite; }
+.composer.focus .ph { margin-left: -2px; }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+.send { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--line-strong); transition: background-color .2s; flex: none; }
+.send svg { width: 16px; height: 16px; fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.composer.has-text .send { background: var(--accent); }
 
 /* Week timeline */
 section { padding-block: clamp(72px, 9vw, 120px) 0; }
@@ -242,10 +269,14 @@ footer a { color: var(--muted); }
     <div class="screen">
       <div class="screen-top"><i></i>Your AI · with IronWill</div>
       <div class="convo">
-        <div class="me">Show my workout</div>
-        <div class="ai"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
+        <div class="me">Let's work out now</div>
+        <div class="ai-slot">
+          <div class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+          <div class="ai"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
+        </div>
         <div class="embed"><img src="img/log-page.png" alt="The IronWill log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
       </div>
+      <div class="composer" aria-hidden="true"><span class="typed"></span><span class="caret"></span><span class="ph">Reply to your coach…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
     </div>
   </div>
 </div>
@@ -397,6 +428,35 @@ document.addEventListener('click', async e => {
   top.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+// Hero phone: type the message, send it, the AI thinks, answers and opens the log page; then again.
+(() => {
+  const screen = document.querySelector('.phone .screen');
+  if (!screen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = screen.querySelector('.composer'), typed = box.querySelector('.typed'), label = screen.querySelector('.think-label');
+  const text = "Let's work out now";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(screen);
+  const stage = n => { screen.dataset.stage = n; };
+  async function play() {
+    for (;;) {
+      stage(0); typed.textContent = ''; box.classList.remove('has-text'); box.classList.add('focus'); label.textContent = 'Thinking';
+      await wait(1100);
+      while (!visible || document.hidden) await wait(500);
+      for (let i = 1; i <= text.length; i++) { typed.textContent = text.slice(0, i); box.classList.add('has-text'); await wait(55 + Math.random() * 70); }
+      await wait(550);
+      typed.textContent = ''; box.classList.remove('has-text', 'focus'); stage(2);
+      await wait(500); stage(3);
+      await wait(1300); label.textContent = 'Opening your workout';
+      await wait(1300); stage(4);
+      await wait(600); stage(5);
+      await wait(6500);
+    }
+  }
+  play();
 })();
 </script>
 </body>
