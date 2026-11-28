@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>Iron Will · Sign in</title>
+<title>IronWill · Sign in</title>
 <!-- Supabase Auth sends people here (Site URL + /oauth/consent) when Claude, or another app, asks to
-     connect to their Iron Will account: sign in with an emailed code, then allow or deny. Published
+     connect to their IronWill account: sign in with an emailed code, then allow or deny. Published
      from site/ to the gh-pages branch. The key below is the project's publishable key, which is
      meant to be public; row-level security protects the data. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,14 +83,14 @@ ul.can li::before { content: ""; flex: none; width: 18px; height: 18px; margin-t
 <main>
   <div class="brand">
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></div>
-    <b>Iron Will</b>
+    <b>IronWill</b>
   </div>
 
   <div id="err" class="err" role="alert" hidden></div>
 
   <section id="s-email" hidden>
     <h1>Sign in</h1>
-    <p>New to Iron Will? Signing in the first time creates your account.</p>
+    <p>New to IronWill? Signing in the first time creates your account.</p>
     <button class="btn google" id="b-google" type="button">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
       Continue with Google
@@ -101,7 +101,7 @@ ul.can li::before { content: ""; flex: none; width: 18px; height: 18px; margin-t
       <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
       <button class="btn ghost" type="submit">Email me a sign-in link</button>
     </form>
-    <p class="fine">Iron Will is in beta. Your program and workouts are stored in Iron Will's database, visible only to you and the app's owner. Only allow apps you trust.</p>
+    <p class="fine">IronWill is in beta. Your program and workouts are stored in IronWill's database, visible only to you and the app's owner. Only allow apps you trust.</p>
   </section>
 
   <section id="s-code" hidden>
@@ -121,7 +121,7 @@ ul.can li::before { content: ""; flex: none; width: 18px; height: 18px; margin-t
       <div class="app"><div class="dot" id="c-initial">C</div><div><b id="c-name"></b><span id="c-uri"></span></div></div>
       <ul class="can">
         <li>Read and update your training program</li>
-        <li>Plan workouts and show them in your Iron Will app</li>
+        <li>Plan workouts and show them in your IronWill app</li>
         <li>Read and edit your logged sessions</li>
       </ul>
     </div>
@@ -182,7 +182,7 @@ if (demo) {
   }
 
   async function start() {
-    if (!authId) { error('Open this page from an app that is connecting to Iron Will, such as Claude.'); show('email'); $('f-email').hidden = true; return; }
+    if (!authId) { error('Open this page from an app that is connecting to IronWill, such as Claude.'); show('email'); $('f-email').hidden = true; return; }
     // Back from Google or the emailed link: trade the one-time code for a session, tidy the address bar.
     const code = params.get('code');
     if (code) {
