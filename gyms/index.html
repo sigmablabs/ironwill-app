@@ -56,6 +56,10 @@ a:hover { text-decoration-color: var(--fg); }
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--fg); }
 .top nav a.btn { color: var(--on-light); }
+.menu-btn { display: none; place-items: center; width: 40px; height: 40px; margin-right: -6px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); cursor: pointer; }
+.menu-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+.menu-btn .x, .top.open .menu-btn .bars { display: none; }
+.top.open .menu-btn .x { display: inline; }
 
 /* Hero: pitch left, the conversation on a phone right */
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 112px); }
@@ -200,12 +204,15 @@ footer a { color: var(--muted); }
   .panel.pic { max-width: 360px; }
   .faq { grid-template-columns: 1fr; }
   .closing { grid-template-columns: 1fr; }
-  /* Phone header: logo + Get started on the first row, the menu links on a second row. */
-  .top .wrap { flex-wrap: wrap; row-gap: 0; justify-content: flex-start; }
-  .top .wrap::after { content: ""; flex-basis: 100%; order: 2; }
-  .top nav { display: contents; }
-  .top nav a.btn { order: 1; margin-left: auto; }
-  .top nav a:not(.btn) { order: 3; font-size: 14px; padding: 2px 4px 12px 0; }
+  /* Phone header: logo + a menu button; the links drop down below the bar. */
+  .menu-btn { display: grid; }
+  .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .4);
+    padding: 4px max(5vw, 16px, env(safe-area-inset-right, 0px)) 18px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+  .top.open nav { display: flex; }
+  .top nav a:not(.btn) { font-size: 16px; color: var(--secondary); padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .top nav a.btn { margin-top: 16px; height: 46px; font-size: 15px; }
+  .top nav a[aria-current] { color: var(--accent); }
 }
 @media (max-width: 560px) {
   .days { grid-template-columns: 1fr; }
@@ -218,7 +225,8 @@ footer a { color: var(--muted); }
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><span>Iron<span style="color:var(--accent)">Will</span></span></a>
-  <nav><a href="../#week">How it works</a><a href="./" aria-current="page">For gyms</a><a href="../#setup">Set up</a><a href="../#faq">FAQ</a><a class="btn btn-primary btn-sm" href="https://app.ironwill.fit" target="_blank" rel="noopener">Get started</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav id="site-nav"><a href="../#week">How it works</a><a href="./" aria-current="page">For gyms</a><a href="../#setup">Set up</a><a href="../#faq">FAQ</a><a class="btn btn-primary btn-sm" href="https://app.ironwill.fit" target="_blank" rel="noopener">Get started</a></nav>
 </div></header>
 
 <main id="top">
@@ -272,6 +280,17 @@ document.addEventListener('click', async e => {
   catch { return; }
   setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1400);
 });
+</script>
+<script>
+// Phone menu: the button opens the dropdown; a link, Escape or a tap outside closes it.
+(() => {
+  const top = document.querySelector('.top'), b = top.querySelector('.menu-btn');
+  const set = open => { top.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!top.classList.contains('open')); });
+  top.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
 </script>
 </body>
 </html>
