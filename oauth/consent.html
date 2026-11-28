@@ -50,7 +50,8 @@ input {
   border-radius: var(--r); padding: 14px 14px; outline: none;
 }
 input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-input.code { font: 600 28px/1 var(--f-display); letter-spacing: .3em; text-align: center; }
+.mail { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.mail svg { width: 28px; height: 28px; flex: none; color: var(--accent); }
 .btn {
   display: block; width: 100%; margin-top: 14px; padding: 15px; border: 0; border-radius: var(--r);
   font: 600 17px/1 var(--f-body); cursor: pointer; background: var(--accent); color: var(--accent-ink);
@@ -84,22 +85,22 @@ ul.can li::before { content: ""; flex: none; width: 18px; height: 18px; margin-t
 
   <section id="s-email" hidden>
     <h1>Sign in</h1>
-    <p>We'll email you a code. No password needed.</p>
+    <p>We'll email you a sign-in link. No password needed.</p>
     <form id="f-email">
       <label for="email">Email</label>
       <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-      <button class="btn" type="submit">Email me a code</button>
+      <button class="btn" type="submit">Email me a link</button>
     </form>
   </section>
 
   <section id="s-code" hidden>
     <h1>Check your email</h1>
-    <p>Enter the code we sent to <strong id="sent-to"></strong>.</p>
-    <form id="f-code">
-      <label for="code">Code</label>
-      <input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>
-      <button class="btn" type="submit">Sign in</button>
-    </form>
+    <p>We sent a sign-in link to <strong id="sent-to"></strong>. Open it <strong>on this device, in this browser</strong>; it brings you back here to finish connecting.</p>
+    <div class="card mail" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      <span>From Supabase Auth · subject "Your Magic Link"</span>
+    </div>
+    <button class="btn ghost" id="b-resend" type="button">Send it again</button>
     <button class="link" id="b-back" type="button">Use a different email</button>
   </section>
 
@@ -138,7 +139,7 @@ let email = '';
 
 function show(name) {
   for (const s of ['email', 'code', 'consent', 'done']) $('s-' + s).hidden = s !== name;
-  const f = { email: 'email', code: 'code' }[name];
+  const f = { email: 'email' }[name];
   if (f) setTimeout(() => $(f).focus(), 50);
 }
 function error(msg) { $('err').textContent = msg || ''; $('err').hidden = !msg; }
@@ -171,29 +172,34 @@ if (demo) {
 
   async function start() {
     if (!authId) { error('Open this page from an app that is connecting to Iron Will, such as Claude.'); show('email'); $('f-email').hidden = true; return; }
+    // Back from the emailed link: trade its one-time code for a session, then tidy the address bar.
+    const code = params.get('code');
+    if (code) {
+      history.replaceState(null, '', location.pathname + '?authorization_id=' + encodeURIComponent(authId));
+      const { error: e } = await sb.auth.exchangeCodeForSession(code);
+      if (e) { error('That sign-in link has expired or was opened in a different browser. Send a new one and open it here.'); show('email'); return; }
+    } else if (params.get('error_description')) {
+      error(params.get('error_description')); show('email'); return;
+    }
     const { data } = await sb.auth.getSession();
     if (data.session) consent(); else show('email');
   }
 
+  async function sendLink(btn) {
+    error(''); busy(btn, true);
+    // Invite-only: never create an account from this page. The link returns here with this request's id.
+    const { error: e } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false,
+      emailRedirectTo: location.origin + location.pathname + '?authorization_id=' + encodeURIComponent(authId) } });
+    busy(btn, false);
+    if (e) { error(/signups? not allowed|not found|otp_disabled/i.test(e.message) ? "There's no Iron Will account for that email. Ask for an invite." : /rate|seconds/i.test(e.message) ? 'Too many emails just now. Wait a minute, then send it again.' : e.message); return false; }
+    return true;
+  }
   $('f-email').addEventListener('submit', async ev => {
-    ev.preventDefault(); error('');
-    const btn = ev.submitter || $('f-email').querySelector('button'); busy(btn, true);
+    ev.preventDefault();
     email = $('email').value.trim();
-    // Invite-only: never create an account from this page.
-    const { error: e } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-    busy(btn, false);
-    if (e) { error(/signups? not allowed|not found|otp_disabled/i.test(e.message) ? "There's no Iron Will account for that email. Ask for an invite." : e.message); return; }
-    $('sent-to').textContent = email; $('code').value = ''; show('code');
+    if (await sendLink(ev.submitter || $('f-email').querySelector('button'))) { $('sent-to').textContent = email; show('code'); }
   });
-
-  $('f-code').addEventListener('submit', async ev => {
-    ev.preventDefault(); error('');
-    const btn = ev.submitter || $('f-code').querySelector('button'); busy(btn, true);
-    const { error: e } = await sb.auth.verifyOtp({ email, token: $('code').value.trim(), type: 'email' });
-    busy(btn, false);
-    if (e) { error(/expired|invalid/i.test(e.message) ? 'That code is wrong or has expired. Try again or get a new one.' : e.message); return; }
-    consent();
-  });
+  $('b-resend').addEventListener('click', ev => sendLink(ev.currentTarget));
 
   $('b-back').addEventListener('click', () => { error(''); show('email'); });
   $('b-out').addEventListener('click', async () => { await sb.auth.signOut(); error(''); show('email'); });
