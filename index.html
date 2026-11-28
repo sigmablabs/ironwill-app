@@ -81,7 +81,15 @@ h1 span { color: var(--accent); }
 /* One conversation that plays out: Sunday's routine, then Monday's workout, scrolling like a chat.
    Without JS or with reduced motion it shows Monday's exchange, finished. */
 .viewport { overflow: hidden; }
-.convo .day1, .thinking { display: none; }
+.convo .day1, .convo .day3, .thinking { display: none; }
+/* A fixed window onto the chat, short enough for a laptop screen; new messages slide in at its bottom. */
+.viewport { height: clamp(360px, 50vh, 460px); }
+.convo { position: relative; }
+.sent-by { align-self: flex-end; margin-top: -8px; font-size: 11px; color: var(--dim); }
+.review-card { background: var(--surface); padding: 10px; }
+.review .tag.next { color: var(--muted); border-color: var(--line-strong); }
+.review-card .review { gap: 7px; font-size: 12.5px; line-height: 1.45; }
+.review-card .row { padding: 9px 11px; gap: 9px; border-radius: 11px; }
 .screen.playing .convo > * { display: none; }
 .screen.playing .convo > .on { display: block; animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }
 .screen.playing .convo > .thinking.on { display: flex; }
@@ -299,6 +307,16 @@ footer a { color: var(--muted); }
         <div class="thinking" data-t="2" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
         <div class="ai day2"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
         <div class="embed day2"><img src="img/log-page.png" alt="The IronWill log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
+        <div class="when day3">Last set done · Finish</div>
+        <div class="me day3">I just finished Push Day. Please review it.</div>
+        <div class="sent-by day3">Sent by the log page</div>
+        <div class="thinking" data-t="3" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+        <div class="ai day3"><b>Saved. Solid session.</b> Here's what changes next time:</div>
+        <div class="embed review-card day3"><div class="review">
+          <div class="row"><span class="tag up">Up</span><span><b>Bench 77.5 × 8, 8, 8, 8.</b> Every rep. Next time 80.</span></div>
+          <div class="row"><span class="tag hold">Hold</span><span><b>Incline 57.5 × 10, 10, 8.</b> Last set short. Same weight.</span></div>
+          <div class="row"><span class="tag next">Next</span><span><b>Pull Day, Wednesday.</b> I'll have it ready.</span></div>
+        </div></div>
       </div></div>
       <div class="composer" aria-hidden="true"><span class="typed"></span><span class="caret"></span><span class="ph">Reply to your coach…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
     </div>
@@ -466,22 +484,24 @@ document.addEventListener('click', async e => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(screen);
-  // The window is as tall as Monday's exchange (what shows without JS), so the page never moves.
-  const fit = () => { screen.classList.remove('playing'); vp.style.height = ''; vp.style.height = convo.offsetHeight + 'px'; screen.classList.add('playing'); };
   // Newest message at the bottom: slide the whole conversation up by whatever overflows.
-  const toBottom = () => { convo.style.transform = `translateY(${-Math.max(0, convo.offsetHeight - vp.clientHeight)}px)`; };
-  const show = el => { el.classList.add('on'); toBottom(); };
+  const slide = y => { convo.style.transform = `translateY(${-Math.max(0, y)}px)`; };
+  const toBottom = () => slide(convo.offsetHeight - vp.clientHeight);
+  // A message taller than the window shows from its top, with the line before it (the AI's words).
+  const showTop = el => { const a = el.previousElementSibling || el; slide(Math.min(convo.offsetHeight - vp.clientHeight, a.offsetTop - 14)); };
+  const show = el => { el.classList.add('on'); if (el.offsetHeight > vp.clientHeight * .6) showTop(el); else toBottom(); };
   const hide = el => el.classList.remove('on');
   async function type(text) {
     box.classList.add('focus');
-    await wait(700);
-    for (let k = 1; k <= text.length; k++) { typed.textContent = text.slice(0, k); box.classList.add('has-text'); await wait(45 + Math.random() * 60); }
     await wait(450);
+    for (let k = 1; k <= text.length; k++) { typed.textContent = text.slice(0, k); box.classList.add('has-text'); await wait(18 + Math.random() * 28); }
+    await wait(300);
     typed.textContent = ''; box.classList.remove('has-text', 'focus');
   }
-  async function exchange(day, text, working) {
-    await type(text);
+  async function exchange(day, text, working, typed = true) {
+    if (typed) await type(text);
     show(pick(`.me.${day}`));
+    const by = pick(`.sent-by.${day}`); if (by) show(by);
     await wait(450);
     const th = pick(`.thinking[data-t="${day.slice(-1)}"]`), label = th.querySelector('.think-label');
     label.textContent = 'Thinking'; show(th);
@@ -501,12 +521,18 @@ document.addEventListener('click', async e => {
       show(pick('.when.day2'));
       await wait(500);
       await exchange('day2', "Let's work out now", 'Opening your workout');
-      await wait(6500);
+      await wait(2200); toBottom();   // read down the log page
+      await wait(2600);
+      // Finish on the log page saves the workout and posts this message itself: no typing.
+      show(pick('.when.day3'));
+      await wait(600);
+      await exchange('day3', '', 'Reviewing your workout', false);
+      await wait(6000);
       screen.classList.add('fade'); await wait(550);
     }
   }
-  fit();
-  addEventListener('resize', () => { fit(); toBottom(); });
+  screen.classList.add('playing');
+  addEventListener('resize', toBottom);
   loop();
 })();
 </script>
