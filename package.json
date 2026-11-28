@@ -1,20 +1,32 @@
 {
-  "name": "bestrong-app",
+  "name": "ironwill-app",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Iron Will: Workout. A distraction-free, mobile-first workout tracker.",
+  "description": "Iron Will: Workout. Claude plans and reviews your training in chat; this page logs each session.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && node scripts/artifact.mjs",
     "preview": "vite preview",
+    "coach": "node scripts/coach.mjs",
     "import:exdb": "node scripts/import-exdb.mjs",
-    "import:everkinetic": "node scripts/import-everkinetic.mjs"
+    "import:everkinetic": "node scripts/import-everkinetic.mjs",
+    "import:repdb": "node scripts/import-repdb.mjs",
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "deploy:mcp": "node scripts/build-mcp.mjs && npx supabase functions deploy mcp log --use-api",
+    "build:site": "tsc --noEmit && vite build && node -e \"require('fs').mkdirSync('site/log',{recursive:true});require('fs').copyFileSync('dist/index.html','site/log/index.html')\"",
+    "build:app": "tsc --noEmit && node scripts/build-app.mjs"
   },
   "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@supabase/middleware": "^1.0.0",
+    "@supabase/server": "^1.9.2",
+    "@types/node": "^22.20.7",
     "typescript": "~5.6",
     "vite": "~5.4",
-    "vite-plugin-singlefile": "~2.0"
+    "vite-plugin-singlefile": "~2.0",
+    "zod": "^4.6.7"
   }
 }

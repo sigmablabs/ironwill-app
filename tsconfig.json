@@ -16,12 +16,14 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": [
-      "vite/client"
+      "vite/client",
+      "node"
     ],
     "resolveJsonModule": true
   },
   "include": [
     "src",
+    "server",
     "vite.config.ts"
   ]
 }

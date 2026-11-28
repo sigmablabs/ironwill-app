@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Iron Will · Sign in</title>
+<!-- Supabase Auth sends people here (Site URL + /oauth/consent) when Claude, or another app, asks to
+     connect to their Iron Will account: sign in with an emailed code, then allow or deny. Published
+     from site/ to the gh-pages branch. The key below is the project's publishable key, which is
+     meant to be public; row-level security protects the data. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f2f2f2; --line: #e0e0e0; --fg: #000000; --muted: #6e6e73;
+  --accent: #0077c8; --accent-ink: #ffffff; --accent-soft: #e0eefa; --accent-soft-ink: #005a9c;
+  --warn: #c7472c; --warn-soft: #fbe5df;
+  --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 12px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --surface: #1c1c1c; --line: #262626; --fg: #ffffff; --muted: #9a9a9f;
+    --accent: #19a8ff; --accent-ink: #001626; --accent-soft: #2e4158; --accent-soft-ink: #ffffff;
+    --warn: #ff7a5c; --warn-soft: #3a1d17;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font: 16px/1.45 var(--f-body);
+  padding: calc(env(safe-area-inset-top, 0px) + 40px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 40px) max(20px, env(safe-area-inset-left, 0px));
+  display: flex; justify-content: center;
+}
+main { width: 100%; max-width: 400px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+.mark { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; }
+.mark svg { width: 22px; height: 22px; }
+.brand b { font: 700 22px/1 var(--f-display); letter-spacing: .01em; text-transform: uppercase; }
+h1 { font: 700 34px/1.05 var(--f-display); letter-spacing: -.01em; margin: 0 0 10px; text-transform: uppercase; }
+p { margin: 0 0 22px; color: var(--muted); }
+p strong { color: var(--fg); font-weight: 600; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+input {
+  width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 14px 14px; outline: none;
+}
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.mail { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.mail svg { width: 28px; height: 28px; flex: none; color: var(--accent); }
+.btn {
+  display: block; width: 100%; margin-top: 14px; padding: 15px; border: 0; border-radius: var(--r);
+  font: 600 17px/1 var(--f-body); cursor: pointer; background: var(--accent); color: var(--accent-ink);
+}
+.btn.ghost { background: var(--surface); color: var(--fg); }
+.btn.google { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
+.btn.google svg { width: 20px; height: 20px; }
+.or { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted); font-size: 14px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.fine { font-size: 13px; margin: 26px 0 0; }
+.btn:disabled { opacity: .55; cursor: default; }
+.link { background: none; border: 0; color: var(--accent); font: inherit; padding: 0; cursor: pointer; margin-top: 18px; }
+.card { background: var(--surface); border-radius: var(--r); padding: 16px; margin: 0 0 18px; }
+.app { display: flex; align-items: center; gap: 12px; }
+.app .dot { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-soft-ink); display: grid; place-items: center; font: 700 20px/1 var(--f-display); flex: none; }
+.app b { display: block; font-size: 17px; }
+.app span { font-size: 13px; color: var(--muted); word-break: break-all; }
+ul.can { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+ul.can li { display: flex; gap: 10px; padding: 5px 0; }
+ul.can li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230077c8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat; }
+@media (prefers-color-scheme: dark) { ul.can li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319a8ff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); } }
+.who { font-size: 14px; color: var(--muted); margin-top: 22px; text-align: center; }
+.err { background: var(--warn-soft); color: var(--warn); border-radius: var(--r); padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.done { text-align: center; padding-top: 30px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></div>
+    <b>Iron Will</b>
+  </div>
+
+  <div id="err" class="err" role="alert" hidden></div>
+
+  <section id="s-email" hidden>
+    <h1>Sign in</h1>
+    <p>New to Iron Will? Signing in the first time creates your account.</p>
+    <button class="btn google" id="b-google" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Continue with Google
+    </button>
+    <div class="or"><span>or</span></div>
+    <form id="f-email">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+      <button class="btn ghost" type="submit">Email me a sign-in link</button>
+    </form>
+    <p class="fine">Iron Will is in beta. Your program and workouts are stored in Iron Will's database, visible only to you and the app's owner. Only allow apps you trust.</p>
+  </section>
+
+  <section id="s-code" hidden>
+    <h1>Check your email</h1>
+    <p>We sent a sign-in link to <strong id="sent-to"></strong>. Open it <strong>on this device, in this browser</strong>; it brings you back here to finish connecting.</p>
+    <div class="card mail" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      <span>From Supabase Auth · subject "Your Magic Link"</span>
+    </div>
+    <button class="btn ghost" id="b-resend" type="button">Send it again</button>
+    <button class="link" id="b-back" type="button">Use a different email</button>
+  </section>
+
+  <section id="s-consent" hidden>
+    <h1>Allow access?</h1>
+    <div class="card">
+      <div class="app"><div class="dot" id="c-initial">C</div><div><b id="c-name"></b><span id="c-uri"></span></div></div>
+      <ul class="can">
+        <li>Read and update your training program</li>
+        <li>Plan workouts on your log page</li>
+        <li>Read and edit your logged sessions</li>
+      </ul>
+    </div>
+    <p>It acts as you. Only allow apps you set up yourself, such as Claude.</p>
+    <button class="btn" id="b-allow" type="button">Allow</button>
+    <button class="btn ghost" id="b-deny" type="button">Deny</button>
+    <div class="who">Signed in as <span id="c-user"></span> · <button class="link" id="b-out" type="button" style="margin:0">Not you?</button></div>
+  </section>
+
+  <section id="s-done" class="done" hidden>
+    <h1 id="d-title">You're connected</h1>
+    <p id="d-text">Returning you to the app…</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js" integrity="sha384-QBRYTjAPttRJE6VS+3BZ2pbh2K1WYNBwquAji9CwlJx1Uwk9QxbOQ5GpBhBoj1xg" crossorigin="anonymous"></script>
+<script>
+const SUPABASE_URL = 'https://ymcjbafrzqoxuwdpalgt.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_59gFnyHHP3quneqm_dsaIg_efUPMauw';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const authId = params.get('authorization_id');
+const demo = params.get('demo'); // ?demo=email|code|consent|done: show a screen with sample data
+let email = '';
+
+function show(name) {
+  for (const s of ['email', 'code', 'consent', 'done']) $('s-' + s).hidden = s !== name;
+  const f = null; // no autofocus: Google is the main way in
+  if (f) setTimeout(() => $(f).focus(), 50);
+}
+function error(msg) { $('err').textContent = msg || ''; $('err').hidden = !msg; }
+function busy(btn, on) { btn.disabled = on; }
+function leave(url, title, text) {
+  $('d-title').textContent = title; $('d-text').textContent = text; show('done');
+  // Only follow absolute URLs (the redirect Supabase Auth returns, which may be an app scheme).
+  if (/^https?:\/\//i.test(url) || /^[a-z][a-z0-9+.-]*:\/\//i.test(url)) location.replace(url);
+}
+
+if (demo) {
+  error('');
+  $('sent-to').textContent = 'lifter@example.com';
+  $('c-name').textContent = 'Claude'; $('c-initial').textContent = 'C'; $('c-uri').textContent = 'https://claude.ai/api/mcp/auth_callback';
+  $('c-user').textContent = 'lifter@example.com';
+  show(demo);
+} else {
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'pkce' } });
+
+  async function consent() {
+    const { data, error: e } = await sb.auth.oauth.getAuthorizationDetails(authId);
+    if (e) { error(e.message || 'This sign-in link has expired. Start connecting again from the app.'); show('email'); return; }
+    if (!('authorization_id' in data)) return leave(data.redirect_url, "You're connected", 'Returning you to the app…');
+    const name = data.client?.name || 'An app';
+    $('c-name').textContent = name; $('c-initial').textContent = name.trim().charAt(0).toUpperCase() || '?';
+    $('c-uri').textContent = data.redirect_uri || data.client?.uri || '';
+    $('c-user').textContent = data.user?.email || '';
+    show('consent');
+  }
+
+  async function start() {
+    if (!authId) { error('Open this page from an app that is connecting to Iron Will, such as Claude.'); show('email'); $('f-email').hidden = true; return; }
+    // Back from Google or the emailed link: trade the one-time code for a session, tidy the address bar.
+    const code = params.get('code');
+    if (code) {
+      history.replaceState(null, '', location.pathname + '?authorization_id=' + encodeURIComponent(authId));
+      const { error: e } = await sb.auth.exchangeCodeForSession(code);
+      if (e) { error('That sign-in expired or was finished in a different browser. Try again here.'); show('email'); return; }
+    } else if (params.get('error_description')) {
+      error(params.get('error_description')); show('email'); return;
+    }
+    const { data } = await sb.auth.getSession();
+    if (data.session) consent(); else show('email');
+  }
+
+  const back = () => location.origin + location.pathname + '?authorization_id=' + encodeURIComponent(authId);
+  $('b-google').addEventListener('click', async ev => {
+    error(''); busy(ev.currentTarget, true);
+    const { error: e } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } });
+    if (e) { busy(ev.currentTarget, false); error(e.message); }
+  });
+
+  async function sendLink(btn) {
+    error(''); busy(btn, true);
+    // The link returns here with this request's id. (Supabase's built-in email only reaches the
+    // project team until a custom email provider is set up; Google works for everyone.)
+    const { error: e } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: back() } });
+    busy(btn, false);
+    if (e) { error(/not authori[sz]ed|address not allowed|smtp/i.test(e.message) ? "Email sign-in isn't open yet. Use Continue with Google." : /rate|seconds/i.test(e.message) ? 'Too many emails just now. Wait a minute, then send it again.' : e.message); return false; }
+    return true;
+  }
+  $('f-email').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    email = $('email').value.trim();
+    if (await sendLink(ev.submitter || $('f-email').querySelector('button'))) { $('sent-to').textContent = email; show('code'); }
+  });
+  $('b-resend').addEventListener('click', ev => sendLink(ev.currentTarget));
+
+  $('b-back').addEventListener('click', () => { error(''); show('email'); });
+  $('b-out').addEventListener('click', async () => { await sb.auth.signOut(); error(''); show('email'); });
+
+  async function decide(ok) {
+    error(''); busy($('b-allow'), true); busy($('b-deny'), true);
+    const { data, error: e } = ok ? await sb.auth.oauth.approveAuthorization(authId) : await sb.auth.oauth.denyAuthorization(authId);
+    busy($('b-allow'), false); busy($('b-deny'), false);
+    if (e) { error(e.message); return; }
+    leave(data.redirect_url, ok ? "You're connected" : 'Access denied', ok ? 'Returning you to the app…' : 'Nothing was shared. Returning you to the app…');
+  }
+  $('b-allow').addEventListener('click', () => decide(true));
+  $('b-deny').addEventListener('click', () => decide(false));
+
+  start();
+}
+</script>
+</body>
+</html>

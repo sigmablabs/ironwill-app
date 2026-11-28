@@ -1,3 +1,15 @@
 node_modules/
 dist/
 .DS_Store
+# RepDB free tier: usable in the app, but its license forbids republishing the dataset (npm run import:repdb)
+src/data/repdb.json
+src/data/repdb-LICENSE.md
+public/rx/
+
+# Built Edge Functions (the MCP one bundles RepDB data)
+supabase/functions/*/index.js
+.env
+dist-app/
+dist-widget/
+# Built web log page (published on the gh-pages branch)
+site/log/

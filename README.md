@@ -1,60 +1,50 @@
 # Iron Will: Workout
 
-A distraction-free, mobile-first workout tracker.
+A workout log that isn't another app. You plan, adjust and review your training with Claude in chat;
+the only screen is the log you fill in at the gym.
 
-- Log sets with weight, reps and the previous session's numbers, with a rest timer after each set
-- Routines with planned kg and reps per set (Push / Pull / Legs examples included), shareable as links
-- History with duration, volume and PRs
-- 503 built-in exercises, 496 with written guides (steps, plus form cues and common mistakes for most); 268 have two-position illustrated demos, and the rest of the original 58 keep stick-figure animations. Custom exercises too.
-- kg / lb, light and dark themes
+1. **Plan in chat.** Goals, split, progression, swaps: agreed with Claude and kept as the program.
+2. **Start a workout.** Claude writes today's session (exercises, sets, targets, rest, cues, last
+   time's numbers) to the log page's database.
+3. **Log.** Open the page on your phone: tick sets, adjust weights and reps, leave notes. Everything
+   saves as you go.
+4. **Review.** Claude reads the logged session back and adjusts the program.
 
-Vanilla TypeScript with Vite. No UI framework: screens render HTML strings and controls use `data-act` attributes. In code, routines are called templates (`Template`, `src/ui/templates.ts`).
+The page is a published Claude artifact (`dist/ironlog.html`), private to you. How Claude plans,
+writes and reads sessions, and the data schema, are in [COACHING.md](COACHING.md).
+
+Vanilla TypeScript with Vite, no UI framework: the view renders HTML strings and controls use
+`data-act` attributes.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev
+npm run dev          # the page, at localhost (no database outside Claude: it says so)
+npm run typecheck
+npm run build        # dist/ironlog.html, in the shape the artifact host publishes
+npm run coach -- find bench press      # Claude's planning tools, see COACHING.md
 ```
-
-`npm run typecheck` runs the TypeScript compiler. `npm run build` typechecks, bundles everything into one file (`dist/index.html`), and writes `dist/ironlog.html`, the same page in the shape the Claude artifact host publishes.
 
 ## Layout
 
 ```
-index.html            page markup: shell, sheets, icon sprite
+index.html            page shell: view, rest bar, dialog, toast, icon sprite
 src/
-  main.ts             entry: wires events and boots
-  styles.css          design tokens (light and dark) and all styles
-  types.ts            data model
-  state.ts            app state, local persistence, unit conversion
-  cloud.ts            per-person sync through the artifact `db` capability
-  stats.ts            previous sets, volume, best sets, PRs
-  data/exercises.ts   exercise library and example templates
-  demo/               form demos: movement patterns, stick-figure renderer, player
-  ui/
-    actions.ts        data-act click and input delegation
-    shell.ts          sheets, toasts, confirm dialog
-    app.ts            tabs and top-level rendering
-    live.ts           in-progress workout
-    history.ts, exercises.ts, templates.ts, picker.ts, settings.ts, workoutTab.ts
-    timer.ts, wake.ts rest timer, workout clock, screen wake lock
-scripts/artifact.mjs  converts the build to the artifact page shape
+  main.ts             entry
+  log/model.ts        session schema and sync with the artifact database
+  log/view.ts         the log page: planned, active and done states
+  sets.ts             set types (warm-up, failure, drop) and carry-down
+  ui/                 event delegation, dialog and toasts, rest timer, wake lock, pull to refresh,
+                      set-type picker, muscle map
+  data/exercises.ts   exercise library (used by `npm run coach`, not shipped in the page)
+  data/muscles.ts     muscle groups and the mapping from every source's muscle names
+  data/body.ts        body outline for the muscle map
+scripts/
+  coach.ts            Claude's CLI: find exercises, build sessions, report on logged ones
+  artifact.mjs        converts the build to the artifact page shape
+  import-*.mjs        exercise library imports
 ```
-
-### Adding a feature
-
-1. Render a control with `data-act="my-action"` (and any `data-*` it needs).
-2. Register the handler in that screen's module: `actions({ 'my-action': el => { ... } })`.
-3. Change state through `S`, then call `touch(key)` so it saves locally and syncs.
-
-### Adding an exercise demo
-
-Add a pose pair to `PAT` in `src/demo/patterns.ts` (or reuse one), then map the exercise id to it in `DEMO`.
-
-## Data
-
-Data is saved in the browser's local storage. When the page runs as a Claude artifact it also syncs to the viewer's account, privately under `data/users/<id>/`.
 
 ## Credits
 
@@ -69,3 +59,15 @@ by Greg Priday, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-
 `npm run import:everkinetic` from commit `6f3ce86`. The drawings are modified (white background removed,
 lines recolored to follow the theme, start and end positions combined into one SVG) and remain under
 CC BY-SA 4.0. The license text ships in `src/data/everkinetic-LICENSE.md`.
+
+Exercise data by [RepDB](https://repdb.co): colour exercise pictures (start and peak poses), names,
+target muscles, steps and tips from the [RepDB free tier](https://github.com/RepDB/exercise-dataset),
+pinned to commit `240f802`, used under the RepDB Free Tier License. That license allows use inside the
+app with this credit but forbids republishing the dataset, so it is **not committed here**: run
+`npm run import:repdb` to download it into `src/data/repdb.json` and `public/rx/` (both git-ignored).
+Without it the app builds and runs, just without those exercises and pictures.
+
+The muscle map's body outline (`src/data/body.ts`) is the polygon data from
+[react-body-highlighter](https://github.com/giavinh79/react-body-highlighter) (MIT License,
+Copyright (c) 2020 GV79), commit `28035c2`. The license text ships in `src/data/body-LICENSE.txt`
+and is shown under Settings → Credits.

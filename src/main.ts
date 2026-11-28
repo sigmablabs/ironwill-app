@@ -1,27 +1,17 @@
+/* Iron Will app. Claude plans each workout in chat; this page shows it, logs every set and saves it
+   to the lifter's account, where Claude reviews it. Inside Claude it also shows History and Summary. */
+import './ui/skeleton';
 import './styles.css';
-import { Cloud } from './cloud';
-import { S } from './state';
+import { Store } from './log/model';
+import { installKeys, render, renderStatus } from './log/view';
 import { installDelegation } from './ui/actions';
-import { installTabs, renderAll, renderResume, renderView } from './ui/app';
-import { installLiveKeys } from './ui/live';
+import { Account } from './log/account';
 import { installPullRefresh } from './ui/pullRefresh';
-import { handleIncomingLink } from './ui/share';
-import { wake } from './ui/wake';
-// Screens register their actions when imported.
-import './ui/exercises';
-import './ui/history';
-import './ui/picker';
-import './ui/settings';
-import './ui/templates';
 import './ui/timer';
 
 installDelegation();
-installTabs();
-installLiveKeys();
+Account.onChange = render;
+installKeys();
 installPullRefresh();
-
-renderView();
-renderResume();
-if (S.active.w) void wake(true);
-void handleIncomingLink();
-void Cloud.init(renderAll);
+render();
+void Store.init(render, renderStatus);

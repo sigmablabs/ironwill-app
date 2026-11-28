@@ -1,0 +1,33 @@
+<title>Iron Will App Template</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* VOICE work · IDEA a gym notebook's inside cover · PICTURE the three-step install as numbered plates
+   COLOUR white/black, Iron Will blue · TYPE Barlow Condensed + Barlow · LAYOUT one column, steps as plates */
+:root { --bg:#fff; --fg:#000; --muted:#6e6e73; --line:#e0e0e0; --surface:#f2f2f2; --accent:#0077c8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#000; --fg:#fff; --muted:#9a9a9f; --line:#262626; --surface:#1c1c1c; --accent:#19a8ff; } }
+:root[data-theme="dark"] { --bg:#000; --fg:#fff; --muted:#9a9a9f; --line:#262626; --surface:#1c1c1c; --accent:#19a8ff; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 "Barlow", system-ui, sans-serif; margin: 0;
+  padding: 40px max(5vw, 16px, env(safe-area-inset-right, 0px)) 48px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 620px; margin: 0 auto; }
+h1 { font: 700 44px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.01em; margin: 0 0 12px; }
+p { margin: 0 0 16px; color: var(--muted); }
+ol { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 12px; counter-reset: s; }
+li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 16px 64px; position: relative; }
+li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #fff;
+  font: 700 20px/32px "Barlow Condensed", sans-serif; text-align: center; }
+li b { display: block; font-size: 17px; }
+li span { color: var(--muted); font-size: 15px; }
+code { font-size: 14px; background: var(--surface); padding: 2px 6px; border-radius: 6px; }
+.fine { font-size: 14px; }
+</style>
+<main>
+  <h1>Iron Will app</h1>
+  <p>This page holds the files of the Iron Will app. You don't use it directly: your own Claude installs a copy in your account, where it reads and saves your workouts through your Iron Will connector.</p>
+  <ol>
+    <li><b>Connect Iron Will</b><span>claude.ai → Settings → Connectors → Add custom connector, URL <code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code>, then sign in.</span></li>
+    <li><b>Ask Claude to install it</b><span>In Claude Code or the Claude desktop app, say “set up my Iron Will app”. Claude calls <code>get_app</code> and publishes the app to your account.</span></li>
+    <li><b>Pin it and train</b><span>Pin the app in your Claude sidebar. Plan workouts in chat with your coach; log them in the app's Today tab; see History and Summary beside it.</span></li>
+  </ol>
+  <p class="fine">Files here: <code>app.js</code>, <code>app.css</code>. Exercise data by RepDB (repdb.co), Free Exercise DB (MIT) and Everkinetic (CC BY-SA 4.0); body outline from react-body-highlighter (MIT).</p>
+</main>

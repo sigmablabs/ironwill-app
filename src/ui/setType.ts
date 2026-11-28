@@ -1,6 +1,6 @@
 /* "Set type" bottom sheet, opened by tapping a set number. Uses the shared dialog overlay. */
 import { SET_TYPES } from '../sets';
-import type { SetType } from '../types';
+import type { SetType } from '../log/model';
 import { $, ic } from '../util';
 import { actions } from './actions';
 
