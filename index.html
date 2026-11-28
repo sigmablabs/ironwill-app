@@ -112,6 +112,8 @@ h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
 
 /* Setup */
 .setup { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+/* .wrap's own padding overrides section's, so the setup band (a section that is also .wrap) sets its top gap itself. */
+.setup { padding-top: clamp(96px, 11vw, 150px); }
 .setup-intro { position: sticky; top: 96px; }
 .switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03); margin-top: 24px; }
 .switch label { cursor: pointer; padding: 9px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); }
