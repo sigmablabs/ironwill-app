@@ -200,7 +200,12 @@ footer a { color: var(--muted); }
   .panel.pic { max-width: 360px; }
   .faq { grid-template-columns: 1fr; }
   .closing { grid-template-columns: 1fr; }
-  .top nav a:not(.btn) { display: none; }
+  /* Phone header: logo + Get started on the first row, the menu links on a second row. */
+  .top .wrap { flex-wrap: wrap; row-gap: 0; justify-content: flex-start; }
+  .top .wrap::after { content: ""; flex-basis: 100%; order: 2; }
+  .top nav { display: contents; }
+  .top nav a.btn { order: 1; margin-left: auto; }
+  .top nav a:not(.btn) { order: 3; font-size: 14px; padding: 2px 4px 12px 0; }
 }
 @media (max-width: 560px) {
   .days { grid-template-columns: 1fr; }
