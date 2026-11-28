@@ -1,5 +1,280 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iron Will</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#fff;color:#000;padding:20px}@media(prefers-color-scheme:dark){body{background:#000;color:#fff}}main{max-width:420px}h1{margin:0 0 8px}a{color:#0077c8}</style>
-</head><body><main><h1>Iron Will</h1><p>A strength coach that lives in Claude. This site only hosts the sign-in page Claude opens when you connect your Iron Will account. Source: <a href="https://github.com/sigmablabs/ironwill-app">github.com/sigmablabs/ironwill-app</a>.</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iron Will · Get started</title>
+<meta name="description" content="Set up Iron Will, a strength coach that lives in your own ChatGPT or Claude, in five minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday · IDEA a training plan card: numbered steps like sets on a program sheet
+   PICTURE the in-chat app itself, beside the title · COLOUR white/black ground, Iron Will blue, one soft blue
+   TYPE Barlow Condensed for display, Barlow for text · LAYOUT title + app picture side by side on a laptop,
+   stacked on a phone; then a Claude / ChatGPT switch and the steps as numbered rows with their pictures */
+:root {
+  --bg: #ffffff; --surface: #f2f2f2; --line: #e0e0e0; --fg: #000; --muted: #5f5f66;
+  --accent: #0077c8; --accent-ink: #fff; --soft: #e0eefa; --soft-ink: #005a9c;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --surface: #161618; --line: #26262a; --fg: #fff; --muted: #a1a1a8; --accent: #19a8ff; --accent-ink: #001626; --soft: #13283b; --soft-ink: #cfe8ff; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+code { font: 500 .92em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+
+/* Top */
+header.top { padding-block: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 22px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; }
+.mark svg { width: 21px; height: 21px; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 28px 56px; }
+.hero > * { min-width: 0; }
+h1 { font: 700 clamp(42px, 6vw, 68px)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 0 0 18px; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 19px; color: var(--muted); margin: 0 0 24px; max-width: 34em; }
+.need { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; list-style: none; }
+.need li { background: var(--soft); color: var(--soft-ink); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 15px; }
+.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 12px; }
+.shot { border-radius: 18px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 18px 50px rgba(0, 0, 0, .12); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.hero .shot { max-width: 400px; justify-self: center; transform: rotate(1.2deg); }
+.caption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+/* How it works strip */
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 64px; }
+.how div { background: var(--bg); padding: 18px; min-width: 0; }
+.how b { display: block; font: 700 20px/1.1 var(--display); text-transform: uppercase; margin-bottom: 4px; }
+.how span { color: var(--muted); font-size: 15px; }
+
+/* Host switch */
+h2 { font: 700 clamp(32px, 4vw, 44px)/1.05 var(--display); text-transform: uppercase; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 22px; }
+.switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 30px; }
+.switch label { cursor: pointer; padding: 10px 22px; border-radius: 9px; font-weight: 600; }
+#h-claude:checked ~ .switch label[for="h-claude"], #h-chatgpt:checked ~ .switch label[for="h-chatgpt"] { background: var(--accent); color: var(--accent-ink); }
+.switch-in { position: absolute; opacity: 0; pointer-events: none; }
+.steps > li.for-claude, .steps > li.for-chatgpt { display: none; }
+#h-claude:checked ~ .steps > li.for-claude, #h-chatgpt:checked ~ .steps > li.for-chatgpt { display: grid; }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 64px 1fr; gap: 0 20px; padding: 26px 0; border-top: 1px solid var(--line); }
+.steps > li::before { content: counter(step); grid-row: span 2; width: 52px; height: 52px; border-radius: 12px; background: var(--fg); color: var(--bg);
+  font: 700 28px/52px var(--display); text-align: center; }
+.steps h3 { font: 700 26px/1.1 var(--display); text-transform: uppercase; margin: 10px 0 8px; }
+.body { min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+.body > div { min-width: 0; }
+.body p { margin: 0 0 10px; }
+.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 12px; font-weight: 600; font-size: 15px; }
+.path span { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+.path i { color: var(--muted); font-style: normal; }
+.field { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; align-items: center; margin: 12px 0; font-size: 15px; }
+.field b { color: var(--muted); font-weight: 600; }
+.copy { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.copy code { flex: 1; min-width: 0; padding: 8px 10px; }
+.copy button, .prompt button { font: 600 14px var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 7px 12px; cursor: pointer; flex: none; }
+.copy button.done, .prompt button.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tip { background: var(--soft); color: var(--soft-ink); border-radius: 10px; padding: 10px 14px; font-size: 15px; margin-top: 10px; }
+.pics { display: flex; gap: 14px; }
+.pics .shot { width: 200px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .08); }
+.prompt { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 16px; margin: 10px 0; font-weight: 600; }
+.prompt span { flex: 1; min-width: 0; }
+
+/* Prompts + FAQ */
+section { padding-block: 64px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.grid2 > * { min-width: 0; }
+.faq details { border-top: 1px solid var(--line); padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+.faq p { color: var(--muted); margin: 10px 0 0; }
+footer { color: var(--muted); font-size: 14px; padding-block: 64px 40px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .hero .shot { max-width: 340px; }
+  .how { grid-template-columns: 1fr 1fr; }
+  .body { grid-template-columns: 1fr; }
+  .pics .shot { width: calc(50% - 7px); max-width: 220px; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .steps > li { grid-template-columns: 1fr; }
+  .steps > li::before { grid-row: auto; width: 44px; height: 44px; font-size: 24px; line-height: 44px; }
+  .field { grid-template-columns: 1fr; }
+  .how { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>
+  Iron Will
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>A strength coach inside <em>your own AI</em></h1>
+    <p class="lede">Iron Will plugs into ChatGPT or Claude. Your AI builds your program, plans each workout and reviews every set. You log right in the chat, so you never switch apps.</p>
+    <ul class="need"><li>ChatGPT or Claude</li><li>A Google account</li><li>About 5 minutes</li></ul>
+    <a class="cta" href="#setup">Set it up ↓</a>
+  </div>
+  <div>
+    <div class="shot"><img src="img/app-today.png" alt="The Iron Will app inside a chat: today's squat sets with target weight and reps, ready to tick off" width="840" height="840"></div>
+    <p class="caption">The app appears right in your chat. Sample workout.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="how">
+    <div><b>Plan</b><span>Tell your AI your goals. It writes your program and today's workout.</span></div>
+    <div><b>Log</b><span>The workout opens in the chat. Tick each set as you go.</span></div>
+    <div><b>Review</b><span>Finish, and your AI reviews the session with you.</span></div>
+    <div><b>See progress</b><span>Muscle map, strength trend and history, on request.</span></div>
+  </div>
+</div>
+
+<div class="wrap" id="setup">
+  <h2>Set up</h2>
+  <p class="sub">Pick the AI you use. The steps are almost the same.</p>
+
+  <input class="switch-in" type="radio" name="host" id="h-claude" checked>
+  <input class="switch-in" type="radio" name="host" id="h-chatgpt">
+  <div class="switch" role="radiogroup" aria-label="Your AI"><label for="h-claude">Claude</label><label for="h-chatgpt">ChatGPT</label></div>
+
+  <ol class="steps">
+    <!-- 1: add the connector -->
+    <li class="for-claude"><h3>Add Iron Will to Claude</h3>
+      <div class="body"><div>
+        <p>On <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> (web or desktop app):</p>
+        <div class="path"><span>Settings</span><i>›</i><span>Connectors</span><i>›</i><span>Add custom connector</span></div>
+        <div class="field"><b>Name</b><div class="copy"><code>Iron Will</code><button type="button" data-copy="Iron Will">Copy</button></div>
+          <b>URL</b><div class="copy"><code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code><button type="button" data-copy="https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp">Copy</button></div></div>
+        <p>Click <b>Add</b>. Name it exactly <b>Iron Will</b>.</p>
+      </div></div></li>
+    <li class="for-chatgpt"><h3>Turn on developer mode</h3>
+      <div class="body"><div>
+        <p>Custom apps like Iron Will need ChatGPT's developer mode, which is available on paid plans. On <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>:</p>
+        <div class="path"><span>Settings</span><i>›</i><span>Apps &amp; Connectors</span><i>›</i><span>Advanced settings</span><i>›</i><span>Developer mode: on</span></div>
+        <p class="tip">ChatGPT renames these menus from time to time. Look for “Apps”, “Connectors” and “Developer mode”.</p>
+      </div></div></li>
+    <li class="for-chatgpt"><h3>Add Iron Will to ChatGPT</h3>
+      <div class="body"><div>
+        <div class="path"><span>Settings</span><i>›</i><span>Apps &amp; Connectors</span><i>›</i><span>Create</span></div>
+        <div class="field"><b>Name</b><div class="copy"><code>Iron Will</code><button type="button" data-copy="Iron Will">Copy</button></div>
+          <b>Description</b><div class="copy"><code>My strength coach and workout log</code><button type="button" data-copy="My strength coach and workout log">Copy</button></div>
+          <b>Server URL</b><div class="copy"><code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code><button type="button" data-copy="https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp">Copy</button></div>
+          <b>Authentication</b><div>OAuth</div></div>
+        <p>Tick the box to confirm you trust it, then click <b>Create</b>.</p>
+      </div></div></li>
+
+    <!-- sign in -->
+    <li class="for-claude"><h3>Sign in and allow</h3>
+      <div class="body"><div>
+        <p>Click <b>Connect</b>. The Iron Will sign-in page opens:</p>
+        <p>1. <b>Continue with Google</b>. Your first sign-in creates your Iron Will account.<br>2. <b>Allow</b>. This lets Claude read and save your training, and only yours.</p>
+        <p class="tip">Your data is private to you. Iron Will is in beta, and the app's owner can see the database.</p>
+      </div>
+      <div class="pics">
+        <div class="shot"><img src="img/signin.png" alt="Iron Will sign-in page with a Continue with Google button" width="920" height="1400" loading="lazy"></div>
+        <div class="shot"><img src="img/allow.png" alt="Allow access page listing what Claude may do, with Allow and Deny buttons" width="920" height="1400" loading="lazy"></div>
+      </div></div></li>
+    <li class="for-chatgpt"><h3>Sign in and allow</h3>
+      <div class="body"><div>
+        <p>ChatGPT opens the Iron Will sign-in page:</p>
+        <p>1. <b>Continue with Google</b>. Your first sign-in creates your Iron Will account.<br>2. <b>Allow</b>. This lets ChatGPT read and save your training, and only yours.</p>
+        <p class="tip">Your data is private to you. Iron Will is in beta, and the app's owner can see the database.</p>
+      </div>
+      <div class="pics">
+        <div class="shot"><img src="img/signin.png" alt="Iron Will sign-in page with a Continue with Google button" width="920" height="1400" loading="lazy"></div>
+        <div class="shot"><img src="img/allow.png" alt="Allow access page with Allow and Deny buttons" width="920" height="1400" loading="lazy"></div>
+      </div></div></li>
+
+    <!-- meet the coach -->
+    <li class="for-claude"><h3>Meet your coach</h3>
+      <div class="body"><div>
+        <p>Start a <b>new chat</b>. In the tools menu (the sliders or <b>+</b> button by the message box), make sure <b>Iron Will</b> is switched on. Then say:</p>
+        <div class="prompt"><span>Be my Iron Will coach</span><button type="button" data-copy="Be my Iron Will coach">Copy</button></div>
+        <p>It asks about your goals, experience, training days, equipment and any injuries, then proposes a program. Say yes, and it's saved to your account.</p>
+      </div></div></li>
+    <li class="for-chatgpt"><h3>Meet your coach</h3>
+      <div class="body"><div>
+        <p>Start a <b>new chat</b>. Click <b>+</b> by the message box, choose <b>Developer mode</b>, and select <b>Iron Will</b>. Then say:</p>
+        <div class="prompt"><span>Be my Iron Will coach</span><button type="button" data-copy="Be my Iron Will coach">Copy</button></div>
+        <p>It asks about your goals, experience, training days, equipment and any injuries, then proposes a program. Say yes, and it's saved to your account.</p>
+      </div></div></li>
+
+    <!-- train (both) -->
+    <li class="for-claude for-chatgpt"><h3>Train</h3>
+      <div class="body"><div>
+        <p>At the gym, open the same chat and say:</p>
+        <div class="prompt"><span>Plan today's workout</span><button type="button" data-copy="Plan today's workout">Copy</button></div>
+        <p>The Iron Will app appears in the chat with your sets and targets. Tap <b>Start</b>, enter the weight and reps you did, and tick each set. Everything saves to your account as you go. <b>Expand</b> opens it full screen.</p>
+        <p>Machine taken, or need a swap? Just tell your coach in the chat, and the app updates.</p>
+      </div>
+      <div class="pics"><div class="shot"><img src="img/app-today.png" alt="Today tab with squat sets to tick off" width="840" height="840" loading="lazy"></div></div></div></li>
+
+    <!-- review (both) -->
+    <li class="for-claude for-chatgpt"><h3>Finish and review</h3>
+      <div class="body"><div>
+        <p>Tap <b>Finish</b>. The app tells your coach, and it reviews the session in the chat: what went well, and what changes next time. To see the bigger picture, say:</p>
+        <div class="prompt"><span>Show my progress</span><button type="button" data-copy="Show my progress">Copy</button></div>
+        <p>You get the last 7 days: a muscle map of sets per muscle, your strength trend per lift and your program. The <b>History</b> tab lists every workout.</p>
+      </div>
+      <div class="pics"><div class="shot"><img src="img/app-summary.png" alt="Summary tab: workouts, sets and volume for the last 7 days and a muscle map" width="840" height="1520" loading="lazy"></div></div></div></li>
+  </ol>
+  <p class="tip for-claude-note">Don't see the app in your chat? Your client may not show in-chat apps yet. In <b>Claude</b>, open the Claude desktop app or Claude Code and say <b>“Set up my Iron Will app”</b>: your coach installs a copy you can pin in the sidebar. Everything else works the same.</p>
+</div>
+
+<section class="wrap">
+  <h2>Handy things to say</h2>
+  <p class="sub">Talk normally. These are just examples.</p>
+  <div class="grid2">
+    <div class="prompt"><span>Show today's workout</span><button type="button" data-copy="Show today's workout">Copy</button></div>
+    <div class="prompt"><span>The leg press is taken, swap it</span><button type="button" data-copy="The leg press is taken, swap it">Copy</button></div>
+    <div class="prompt"><span>Add one more set of curls</span><button type="button" data-copy="Add one more set of curls">Copy</button></div>
+    <div class="prompt"><span>I can't train today, skip it</span><button type="button" data-copy="I can't train today, skip it">Copy</button></div>
+    <div class="prompt"><span>Review my last 4 weeks</span><button type="button" data-copy="Review my last 4 weeks">Copy</button></div>
+    <div class="prompt"><span>How do I do a Romanian deadlift?</span><button type="button" data-copy="How do I do a Romanian deadlift?">Copy</button></div>
+    <div class="prompt"><span>My shoulder hurts on bench, adjust my plan</span><button type="button" data-copy="My shoulder hurts on bench, adjust my plan">Copy</button></div>
+    <div class="prompt"><span>Change my program to 4 days a week</span><button type="button" data-copy="Change my program to 4 days a week">Copy</button></div>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions</h2>
+  <details><summary>What does it cost?</summary><p>Iron Will is free while in beta. You use your own ChatGPT or Claude plan. Custom connectors in ChatGPT need developer mode, which is on paid plans.</p></details>
+  <details><summary>Who can see my training?</summary><p>Only you: each account sees only its own program and workouts, enforced by the database. Iron Will is in beta, and the app's owner can see the database to keep it running. Nothing is sold or shared.</p></details>
+  <details><summary>Does it work on my phone?</summary><p>Yes. Once connected on the web, Iron Will is available in the ChatGPT and Claude phone apps too. Open the same chat at the gym.</p></details>
+  <details><summary>The app didn't appear, only text</summary><p>Ask “Show today's workout”. If you still only get text, your app or plan may not support in-chat apps yet. In Claude, the desktop app or Claude Code can install a pinned copy (“Set up my Iron Will app”).</p></details>
+  <details><summary>Sign-in says the link expired, or nothing happens after Allow</summary><p>Start again from Connect in your AI's connector settings, and finish the sign-in in one go, in the same browser.</p></details>
+  <details><summary>How do I disconnect or delete my data?</summary><p>Remove the Iron Will connector in your AI's settings to stop access. To delete your data, open an issue on <a href="https://github.com/sigmablabs/ironwill-app/issues" target="_blank" rel="noopener">GitHub</a> and we'll remove it.</p></details>
+</section>
+
+<footer class="wrap">
+  <p>Iron Will is an open-source project: <a href="https://github.com/sigmablabs/ironwill-app" target="_blank" rel="noopener">github.com/sigmablabs/ironwill-app</a>. Not affiliated with OpenAI or Anthropic. Not medical advice: stop and see a professional if something hurts.</p>
+  <p>Exercise data by RepDB (repdb.co), Free Exercise DB (MIT) and Everkinetic (CC BY-SA 4.0). Muscle map from react-body-highlighter (MIT).</p>
+</footer>
+</main>
+
+<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-copy]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; b.classList.add('done'); }
+  catch { b.textContent = 'Select & copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+});
+</script>
+</body>
+</html>
