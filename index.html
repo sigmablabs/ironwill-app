@@ -95,6 +95,22 @@ h1 span { color: var(--accent); }
 .screen[data-stage="4"] .ai, .screen[data-stage="5"] .ai { opacity: 1; }
 .screen[data-stage="5"] .embed { opacity: 1; transform: none; }
 .screen[data-stage="0"] .me, .screen[data-stage="0"] .ai, .screen[data-stage="0"] .embed { transition: opacity .4s; }
+/* Two scenes share one cell, so the phone is as tall as the taller one and never resizes. */
+.scenes { display: grid; }
+.scenes > .convo { grid-area: 1 / 1; transition: opacity .45s; }
+.screen:not([data-scene]) .convo[data-scene="1"], .screen[data-scene="2"] .convo[data-scene="1"], .screen[data-scene="1"] .convo[data-scene="2"] { visibility: hidden; opacity: 0; }
+.screen.leaving .convo { opacity: 0; }
+.when { align-self: center; font-size: 11px; letter-spacing: .04em; color: var(--dim); text-transform: uppercase; font-family: var(--mono, ui-monospace, monospace); }
+.plan { background: var(--surface); padding: 12px 12px 10px; font-size: 12.5px; }
+.plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; }
+.plan-head b { font-size: 14px; }
+.plan-head span { color: var(--accent); font-size: 11.5px; white-space: nowrap; }
+.plan-day { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); }
+.plan-day .d { font-weight: 600; color: var(--accent); font-size: 12px; padding-top: 1px; }
+.plan-day b { display: block; font-size: 13px; margin-bottom: 2px; }
+.plan-day small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.plan-rule { border-top: 1px solid var(--line); padding-top: 9px; color: var(--secondary); font-size: 12px; }
+.plan-rule span { color: var(--accent); }
 .composer { display: flex; align-items: center; margin: 0 12px 12px; min-height: 42px; padding: 6px 6px 6px 14px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 22px; font-size: 14px; color: var(--fg); }
 .composer .ph { color: var(--dim); }
 .composer.has-text .ph { display: none; }
@@ -265,16 +281,34 @@ footer a { color: var(--muted); }
     <div class="ctas"><a class="btn btn-primary btn-lg" href="#setup">Set it up in 5 minutes</a><a class="btn btn-secondary btn-lg" href="https://app.ironwill.fit" target="_blank" rel="noopener">Open app</a></div>
     <ul class="facts"><li>Free beta</li><li>Works on your phone</li></ul>
   </div>
-  <div class="phone" aria-label="A conversation: you ask for today's workout and the IronWill app appears in the chat">
+  <div class="phone" aria-label="A conversation: you ask your AI for a 3-day routine, then for today's workout, and the IronWill log page appears in the chat">
     <div class="screen">
       <div class="screen-top"><i></i>Your AI · with IronWill</div>
-      <div class="convo">
+      <div class="scenes">
+      <div class="convo" data-scene="1">
+        <div class="when">Sunday</div>
+        <div class="me">Set up a 3-day routine to build muscle</div>
+        <div class="ai-slot">
+          <div class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+          <div class="ai"><b>Done: Push / Pull / Legs.</b> Saved to IronWill. When you hit the top of the range on every set, the weight goes up.</div>
+        </div>
+        <div class="embed plan">
+          <div class="plan-head"><b>Push / Pull / Legs</b><span>3 days · saved</span></div>
+          <div class="plan-day"><span class="d">Mon</span><div><b>Push</b><small>Bench press 4×6–8 · Incline bench 3×8–10 · DB overhead press 3×8–10 · Lateral raise 3×12–15</small></div></div>
+          <div class="plan-day"><span class="d">Wed</span><div><b>Pull</b><small>Pull-up 4×6–10 · Barbell row 4×6–10 · Face pull 3×12–15 · Curl 3×8–12</small></div></div>
+          <div class="plan-day"><span class="d">Fri</span><div><b>Legs</b><small>Squat 4×5–8 · Romanian deadlift 3×8–10 · Leg press 3×10–12 · Calf raise 3×12–15</small></div></div>
+          <div class="plan-rule"><span>↑</span> Top of the range on every set → add weight</div>
+        </div>
+      </div>
+      <div class="convo" data-scene="2">
+        <div class="when">Monday · at the gym</div>
         <div class="me">Let's work out now</div>
         <div class="ai-slot">
           <div class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
           <div class="ai"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
         </div>
         <div class="embed"><img src="img/log-page.png" alt="The IronWill log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
+      </div>
       </div>
       <div class="composer" aria-hidden="true"><span class="typed"></span><span class="caret"></span><span class="ph">Reply to your coach…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
     </div>
@@ -431,32 +465,37 @@ document.addEventListener('click', async e => {
 })();
 </script>
 <script>
-// Hero phone: type the message, send it, the AI thinks, answers and opens the log page; then again.
+// Hero phone, two scenes on a loop: Sunday the AI sets up a routine, Monday it opens the log page.
 (() => {
   const screen = document.querySelector('.phone .screen');
   if (!screen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const box = screen.querySelector('.composer'), typed = box.querySelector('.typed'), label = screen.querySelector('.think-label');
-  const text = "Let's work out now";
+  const box = screen.querySelector('.composer'), typed = box.querySelector('.typed');
+  const SCENES = [
+    { text: 'Set up a 3-day routine to build muscle', working: 'Saving your routine' },
+    { text: "Let's work out now", working: 'Opening your workout' },
+  ];
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(screen);
   const stage = n => { screen.dataset.stage = n; };
-  async function play() {
-    for (;;) {
-      stage(0); typed.textContent = ''; box.classList.remove('has-text'); box.classList.add('focus'); label.textContent = 'Thinking';
-      await wait(1100);
-      while (!visible || document.hidden) await wait(500);
-      for (let i = 1; i <= text.length; i++) { typed.textContent = text.slice(0, i); box.classList.add('has-text'); await wait(55 + Math.random() * 70); }
-      await wait(550);
-      typed.textContent = ''; box.classList.remove('has-text', 'focus'); stage(2);
-      await wait(500); stage(3);
-      await wait(1300); label.textContent = 'Opening your workout';
-      await wait(1300); stage(4);
-      await wait(600); stage(5);
-      await wait(6500);
-    }
+  async function scene(i) {
+    const { text, working } = SCENES[i];
+    const label = screen.querySelector(`.convo[data-scene="${i + 1}"] .think-label`);
+    stage(0); screen.dataset.scene = i + 1; screen.classList.remove('leaving');
+    typed.textContent = ''; box.classList.remove('has-text'); box.classList.add('focus'); label.textContent = 'Thinking';
+    await wait(900);
+    while (!visible || document.hidden) await wait(500);
+    for (let k = 1; k <= text.length; k++) { typed.textContent = text.slice(0, k); box.classList.add('has-text'); await wait(45 + Math.random() * 60); }
+    await wait(500);
+    typed.textContent = ''; box.classList.remove('has-text', 'focus'); stage(2);
+    await wait(500); stage(3);
+    await wait(1200); label.textContent = working;
+    await wait(1300); stage(4);
+    await wait(600); stage(5);
+    await wait(i === 0 ? 5000 : 6500);
+    screen.classList.add('leaving'); await wait(450);
   }
-  play();
+  (async () => { for (;;) for (let i = 0; i < SCENES.length; i++) await scene(i); })();
 })();
 </script>
 </body>
