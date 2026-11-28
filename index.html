@@ -184,17 +184,17 @@ footer a { color: var(--muted); }
   <div>
     <span class="label">For ChatGPT and Claude</span>
     <h1>Train with the AI <span>you already use.</span></h1>
-    <p class="lede">Iron Will turns your ChatGPT or Claude into a strength coach that remembers every set. It plans your workouts and shows them right in the chat for you to log at the gym, then reviews how it went.</p>
+    <p class="lede">Iron Will turns your ChatGPT or Claude into a strength coach that remembers every set. Your AI builds your routines, opens each workout right in the chat for you to log at the gym, and reviews how it went. The full app is always one tap away in your browser.</p>
     <div class="ctas"><a class="btn btn-primary btn-lg" href="#setup">Set it up in 5 minutes</a><a class="btn btn-secondary btn-lg" href="#week">See a week</a></div>
-    <ul class="facts"><li>Free beta</li><li>Sign in with Google</li><li>Works on your phone</li></ul>
+    <ul class="facts"><li>Free beta</li><li>Built on openGym</li><li>Works on your phone</li></ul>
   </div>
   <div class="phone" aria-label="A conversation: you ask for today's workout and the Iron Will app appears in the chat">
     <div class="screen">
       <div class="screen-top"><i></i>Your AI · with Iron Will</div>
       <div class="convo">
-        <div class="me">Plan today's workout</div>
-        <div class="ai"><b>Legs, week 1.</b> Squat 2 × 5 at 100 kg. Last time you hit every rep at 97.5, so we go up. Rest 3 minutes.</div>
-        <div class="embed"><img src="img/app-today-dark.png" alt="The Iron Will app in the chat: squat sets with targets, ready to tick off" width="840" height="840"></div>
+        <div class="me">Show my workout</div>
+        <div class="ai"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
+        <div class="embed"><img src="img/log-page.png" alt="The Iron Will log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
       </div>
     </div>
   </div>
@@ -209,7 +209,7 @@ footer a { color: var(--muted); }
     <div class="beat">
       <div><span class="label">Sunday · plan</span><h3>Your program, written with you</h3>
         <p>Tell your AI your goal, how many days you train and what equipment you have. It proposes a program and saves it once you agree.</p>
-        <span class="said">I want to get stronger, 3 days a week</span></div>
+        <span class="said">Set up a 3-day routine to get stronger</span></div>
       <div class="panel">
         <div class="prog-head"><b>Pull / Push / Legs</b><span>3 days · kg</span></div>
         <div class="days">
@@ -223,15 +223,15 @@ footer a { color: var(--muted); }
 
     <div class="beat">
       <div><span class="label">Monday · log</span><h3>Tick sets right in the chat</h3>
-        <p>At the gym, ask for today's workout. The app shows your sets and targets. Tick each one and it saves straight away. Machine taken? Say so, and the app updates.</p>
-        <span class="said">The leg press is taken, swap it</span></div>
-      <div class="panel pic"><img src="img/app-today-dark.png" alt="Today tab with sets to tick off" width="840" height="840" loading="lazy"></div>
+        <p>At the gym, ask for your workout. A log page opens in the chat with every set and target, and why each weight is what it is. Tick sets as you go; Finish saves the workout to your history.</p>
+        <span class="said">Show my workout</span></div>
+      <div class="panel pic"><img src="img/log-page.png" alt="The in-chat log page with sets to tick off" width="1000" height="1280" loading="lazy"></div>
     </div>
 
     <div class="beat">
       <div><span class="label">Monday · review</span><h3>A real review, set by set</h3>
         <p>Tap Finish and the app tells your AI. It reads every set, note and how you felt, and tells you what changes next time.</p>
-        <span class="said">I just finished Legs. Please review it.</span></div>
+        <span class="said">I just finished Push Day. Please review it.</span></div>
       <div class="panel"><div class="review">
         <div class="row"><span class="tag up">Up</span><span><b>Squat 100 × 5, 5, 5.</b> Every rep, even pace. Next time 102.5.</span></div>
         <div class="row"><span class="tag hold">Hold</span><span><b>RDL 80 × 10, 9.</b> Grip gave out on set 3. Same weight, try straps.</span></div>
@@ -240,10 +240,10 @@ footer a { color: var(--muted); }
     </div>
 
     <div class="beat">
-      <div><span class="label">Week 4 · progress</span><h3>See what's working</h3>
-        <p>Ask for your progress: a heat map of sets per muscle, your strength trend on every lift, and every workout in History.</p>
-        <span class="said">Show my progress</span></div>
-      <div class="panel pic"><img src="img/app-summary-dark.png" alt="Summary tab: last 7 days with a muscle heat map" width="840" height="1520" loading="lazy"></div>
+      <div><span class="label">Any time · the full app</span><h3>Everything else, in your browser</h3>
+        <p>Your history, a muscle map of what you trained, 1RM curves per lift, and 5,600 exercises with animations, all in the full Iron Will app. Ask your AI how you're doing, or open the app from the log page.</p>
+        <span class="said">How is my bench progressing?</span></div>
+      <div class="panel pic"><img src="img/app-signin.png" alt="The full Iron Will app's sign-in screen" width="1000" height="1440" loading="lazy"></div>
     </div>
   </div>
 </div></section>
@@ -254,16 +254,20 @@ footer a { color: var(--muted); }
   <div class="setup-intro">
     <span class="label">Set up</span>
     <h2>Five minutes,<br>once</h2>
-    <p class="intro">Add Iron Will to your AI, sign in, and say hi. Pick yours:</p>
+    <p class="intro">Make an Iron Will account, add it to your AI, and say hi. Pick yours:</p>
     <div class="switch" role="radiogroup" aria-label="Your AI"><label for="h-claude">Claude</label><label for="h-chatgpt">ChatGPT</label></div>
-    <ul class="need"><li>Claude, or ChatGPT on a paid plan (developer mode)</li><li>A Google account to sign in</li><li>Free while in beta</li></ul>
+    <ul class="need"><li>Claude, or ChatGPT on a paid plan (developer mode)</li><li>An Iron Will account: a passkey or a password</li><li>Free while in beta</li></ul>
+    <p class="note" style="margin-top:18px">Beta: the server address below is temporary and may change.</p>
   </div>
   <ol class="checklist">
+    <li class="for-claude for-chatgpt"><div><h3>Create your Iron Will account</h3>
+      <p>Open <a href="https://authors-restaurants-documentation-speed.trycloudflare.com" target="_blank" rel="noopener">the Iron Will app</a> and tap <b>Create new profile</b>. Use a passkey (Face ID, Touch ID) or set a password.</p>
+      <div class="shots"><img src="img/app-signin.png" alt="Iron Will sign-in screen with Create new profile" width="1000" height="1440" loading="lazy"></div></div></li>
     <li class="for-claude"><div><h3>Add the connector</h3>
       <p>On <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> or the Claude desktop app:</p>
       <div class="path"><span>Settings</span><i>›</i><span>Connectors</span><i>›</i><span>Add custom connector</span></div>
       <div class="fields"><b>Name</b><div class="copy"><code>Iron Will</code><button class="cbtn" type="button" data-copy="Iron Will">Copy</button></div>
-        <b>URL</b><div class="copy"><code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code><button class="cbtn" type="button" data-copy="https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp">Copy</button></div></div>
+        <b>URL</b><div class="copy"><code>https://authors-restaurants-documentation-speed.trycloudflare.com/mcp</code><button class="cbtn" type="button" data-copy="https://authors-restaurants-documentation-speed.trycloudflare.com/mcp">Copy</button></div></div>
       <p class="note">Name it exactly “Iron Will”.</p></div></li>
     <li class="for-chatgpt"><div><h3>Turn on developer mode</h3>
       <p>On <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> (paid plans):</p>
@@ -273,20 +277,19 @@ footer a { color: var(--muted); }
       <div class="path"><span>Settings</span><i>›</i><span>Apps &amp; Connectors</span><i>›</i><span>Create</span></div>
       <div class="fields"><b>Name</b><div class="copy"><code>Iron Will</code><button class="cbtn" type="button" data-copy="Iron Will">Copy</button></div>
         <b>Description</b><div class="copy"><code>My strength coach and workout log</code><button class="cbtn" type="button" data-copy="My strength coach and workout log">Copy</button></div>
-        <b>Server URL</b><div class="copy"><code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code><button class="cbtn" type="button" data-copy="https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp">Copy</button></div>
+        <b>Server URL</b><div class="copy"><code>https://authors-restaurants-documentation-speed.trycloudflare.com/mcp</code><button class="cbtn" type="button" data-copy="https://authors-restaurants-documentation-speed.trycloudflare.com/mcp">Copy</button></div>
         <b>Authentication</b><div>OAuth</div></div>
       <p class="note">Tick that you trust it, then Create.</p></div></li>
-    <li class="for-claude for-chatgpt"><div><h3>Sign in and allow</h3>
-      <p>Click <b>Connect</b>, choose <b>Continue with Google</b> (your first sign-in creates your account), then <b>Allow</b>.</p>
-      <p class="note">Your training is private to your account. Iron Will is in beta, and its owner can see the database.</p>
-      <div class="shots"><img src="img/signin-dark.png" alt="Iron Will sign-in page" width="920" height="1400" loading="lazy"><img src="img/allow-dark.png" alt="Allow access page" width="920" height="1400" loading="lazy"></div></div></li>
+    <li class="for-claude for-chatgpt"><div><h3>Connect and approve</h3>
+      <p>Click <b>Connect</b>. Iron Will asks what your AI may do: keep <b>Workouts</b> and <b>Plans</b> on <b>change</b>, so it can build routines and the log page can save. Tap <b>Approve</b>.</p>
+      <p class="note">Your training stays in your Iron Will account. You can see and revoke the connection in the app under Settings, API tokens.</p></div></li>
     <li class="for-claude"><div><h3>Say hi to your coach</h3>
-      <p>New chat, Iron Will switched on in the tools menu by the message box. Then say <b>“Be my Iron Will coach”</b>. It asks a few questions and builds your program.</p></div></li>
+      <p>New chat, Iron Will switched on in the tools menu by the message box. Then say <b>“Be my coach and set up a routine”</b>. It asks a few questions and builds your routines.</p></div></li>
     <li class="for-chatgpt"><div><h3>Say hi to your coach</h3>
-      <p>New chat → <b>+</b> → <b>Developer mode</b> → select <b>Iron Will</b>. Then say <b>“Be my Iron Will coach”</b>. It asks a few questions and builds your program.</p></div></li>
+      <p>New chat → <b>+</b> → <b>Developer mode</b> → select <b>Iron Will</b>. Then say <b>“Be my coach and set up a routine”</b>. It asks a few questions and builds your routines.</p></div></li>
     <li class="for-claude for-chatgpt"><div><h3>Train</h3>
-      <p>At the gym, open the same chat and say <b>“Plan today's workout”</b>. Log in the app, tap Finish, and your coach reviews it.</p>
-      <p class="note">Only text, no app? Your client may not show in-chat apps yet. In Claude, the desktop app or Claude Code can install a pinned copy: say “Set up my Iron Will app”.</p></div></li>
+      <p>At the gym, open the same chat and say <b>“Show my workout”</b>. Enter what you lift, tick each set, then <b>Finish</b>: it saves to your history and your coach reviews it.</p>
+      <p class="note">Only text, no log page? Your client may not show in-chat apps yet. Log in the full app instead, and your coach still sees it.</p></div></li>
   </ol>
 </section>
 
@@ -294,7 +297,7 @@ footer a { color: var(--muted); }
   <span class="label">Just talk</span>
   <h2>Say it like you would to a coach</h2>
   <div class="bubbles">
-    <button type="button" data-copy="Plan today's workout">Plan today's workout</button>
+    <button type="button" data-copy="Show my workout">Show my workout</button>
     <button type="button" data-copy="The leg press is taken, swap it">The leg press is taken, swap it</button>
     <button type="button" data-copy="Add one more set of curls">Add one more set of curls</button>
     <button type="button" data-copy="I can't train today, skip it">I can't train today, skip it</button>
@@ -302,7 +305,7 @@ footer a { color: var(--muted); }
     <button type="button" data-copy="How do I do a Romanian deadlift?">How do I do a Romanian deadlift?</button>
     <button type="button" data-copy="My shoulder hurts on bench, adjust my plan">My shoulder hurts on bench, adjust my plan</button>
     <button type="button" data-copy="Change my program to 4 days a week">Change my program to 4 days a week</button>
-    <button type="button" data-copy="Show my progress">Show my progress</button>
+    <button type="button" data-copy="How is my bench progressing?">How is my bench progressing?</button>
   </div>
   <p class="hint">Tap one to copy it.</p>
 </div></section>
@@ -311,12 +314,12 @@ footer a { color: var(--muted); }
   <span class="label">FAQ</span>
   <h2>Questions</h2>
   <div class="faq">
-    <div><b>Who can see my training?</b><p>Only you: each account sees only its own program and workouts, enforced by the database. In beta, the app's owner can see the database to keep it running. Nothing is sold or shared.</p></div>
+    <div><b>Who can see my training?</b><p>Only you: each account sees only its own routines and workouts, and your AI sees what you approved when connecting. In beta, the server's owner can see the data to keep it running. Nothing is sold or shared.</p></div>
     <div><b>Does it work on my phone?</b><p>Yes. Connect once on the web, then use the same chat in the ChatGPT or Claude phone app at the gym.</p></div>
-    <div><b>What does it cost?</b><p>Iron Will is free while in beta. You use your own ChatGPT or Claude plan; ChatGPT needs a paid plan for developer mode.</p></div>
-    <div><b>Sign-in expired, or nothing after Allow?</b><p>Start again from Connect in your AI's connector settings and finish in one go, in the same browser.</p></div>
+    <div><b>What does it cost?</b><p>Iron Will is free and non-commercial. You use your own ChatGPT or Claude plan; ChatGPT needs a paid plan for developer mode.</p></div>
+    <div><b>What is openGym?</b><p>Iron Will is built on <a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">openGym</a> by Duarte Santos, an open-source gym tracker. Iron Will adds the coach in your chat and the in-chat log page; all credit for openGym goes to its author.</p></div>
     <div><b>Is this medical advice?</b><p>No. Sharp or worsening pain, numbness, chest pain or dizziness: stop and see a professional.</p></div>
-    <div><b>How do I leave?</b><p>Remove the connector in your AI's settings. To delete your data, open an issue on <a href="https://github.com/sigmablabs/ironwill-app/issues" target="_blank" rel="noopener">GitHub</a>.</p></div>
+    <div><b>How do I leave?</b><p>Remove the connector in your AI's settings, and revoke it in the app under Settings, API tokens. To delete your data, delete your profile in the app.</p></div>
   </div>
 
   <div class="closing"><h2>Your next workout is one sentence away.</h2><a class="btn btn-primary btn-lg" href="#setup">Get started</a></div>
@@ -324,8 +327,8 @@ footer a { color: var(--muted); }
 </main>
 
 <footer><div class="wrap">
-  <p>Iron Will is open source: <a href="https://github.com/sigmablabs/ironwill-app" target="_blank" rel="noopener">github.com/sigmablabs/ironwill-app</a>. Not affiliated with OpenAI or Anthropic. Not medical advice.</p>
-  <p>Exercise data by RepDB (repdb.co), Free Exercise DB (MIT) and Everkinetic (CC BY-SA 4.0). Muscle map from react-body-highlighter (MIT).</p>
+  <p>Iron Will is a modified version of <a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">openGym</a> by Duarte Santos, under the GNU AGPL v3. Source: <a href="https://github.com/sigmablabs/openGym" target="_blank" rel="noopener">github.com/sigmablabs/openGym</a>. Free and non-commercial. Not affiliated with OpenAI or Anthropic. Not medical advice.</p>
+  <p>Exercise media in the app © Aliaksandr Makatserchyk, Gym visual, gymvisual.com, licensed for use in openGym.</p>
 </div></footer>
 
 <script>
