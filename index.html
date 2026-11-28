@@ -143,6 +143,11 @@ h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; min-width: 0; box-shadow: inset 0 1px rgba(255, 255, 255, .04); }
 .panel.pic { padding: 12px; max-width: 420px; justify-self: start; }
 .panel.pic img { border-radius: 14px; }
+.panel.plan { padding: 18px 20px 16px; font-size: 14px; }
+.panel.plan .plan-head b { font-size: 16px; } .panel.plan .plan-head span { font-size: 12.5px; }
+.panel.plan .plan-day { grid-template-columns: 48px minmax(0, 1fr); padding: 12px 0; }
+.panel.plan .plan-day .d { font-size: 13.5px; } .panel.plan .plan-day b { font-size: 15px; }
+.panel.plan .plan-day small { font-size: 13.5px; } .panel.plan .plan-rule { font-size: 13.5px; padding-top: 12px; }
 .prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .prog-head b { font-size: 17px; letter-spacing: -.02em; }
 .prog-head span { font-size: 12px; color: var(--muted); }
@@ -332,22 +337,20 @@ footer a { color: var(--muted); }
     <div class="beat">
       <div><span class="label">Sunday · plan</span><h3>Your program, written with you</h3>
         <p>Tell your AI your goal, how many days you train and what equipment you have. It proposes a program and saves it once you agree.</p>
-        <span class="said">Set up a 3-day routine to get stronger</span></div>
-      <div class="panel">
-        <div class="prog-head"><b>Pull / Push / Legs</b><span>3 days · kg</span></div>
-        <div class="days">
-          <div class="day"><b>Mon · Legs</b><div>Squat<small>4 × 5–8</small></div><div>RDL<small>3 × 8–10</small></div><div>Leg press<small>3 × 10–12</small></div></div>
-          <div class="day"><b>Wed · Push</b><div>Bench<small>4 × 5–8</small></div><div>Incline DB<small>3 × 8–10</small></div><div>Lateral raise<small>3 × 12–15</small></div></div>
-          <div class="day"><b>Fri · Pull</b><div>Pull-up<small>4 × 6–10</small></div><div>Row<small>4 × 6–10</small></div><div>Curl<small>3 × 8–12</small></div></div>
-        </div>
-        <p class="rule">Hit the top of the range on every set → <em>add weight</em>. Every 6th week → <em>deload</em>.</p>
+        <span class="said">Set up a 3-day routine to build muscle</span></div>
+      <div class="panel plan">
+        <div class="plan-head"><b>Push / Pull / Legs</b><span>3 days · saved</span></div>
+        <div class="plan-day"><span class="d">Mon</span><div><b>Push</b><small>Bench press 4×6–8 · Incline bench 3×8–10 · DB overhead press 3×8–10 · Lateral raise 3×12–15</small></div></div>
+        <div class="plan-day"><span class="d">Wed</span><div><b>Pull</b><small>Pull-up 4×6–10 · Barbell row 4×6–10 · Face pull 3×12–15 · Curl 3×8–12</small></div></div>
+        <div class="plan-day"><span class="d">Fri</span><div><b>Legs</b><small>Squat 4×5–8 · Romanian deadlift 3×8–10 · Leg press 3×10–12 · Calf raise 3×12–15</small></div></div>
+        <div class="plan-rule"><span>↑</span> Top of the range on every set → add weight</div>
       </div>
     </div>
 
     <div class="beat">
       <div><span class="label">Monday · log</span><h3>Tick sets right in the chat</h3>
         <p>At the gym, ask for your workout. A log page opens in the chat with every set and target, and why each weight is what it is. Tick sets as you go; Finish saves the workout to your history.</p>
-        <span class="said">Show my workout</span></div>
+        <span class="said">Let's work out now</span></div>
       <div class="panel pic"><img src="img/log-page.png" alt="The in-chat log page with sets to tick off" width="1000" height="1280" loading="lazy"></div>
     </div>
 
@@ -356,17 +359,16 @@ footer a { color: var(--muted); }
         <p>Tap Finish and the app tells your AI. It reads every set, note and how you felt, and tells you what changes next time.</p>
         <span class="said">I just finished Push Day. Please review it.</span></div>
       <div class="panel"><div class="review">
-        <div class="row"><span class="tag up">Up</span><span><b>Squat 100 × 5, 5, 5.</b> Every rep, even pace. Next time 102.5.</span></div>
-        <div class="row"><span class="tag hold">Hold</span><span><b>RDL 80 × 10, 9.</b> Grip gave out on set 3. Same weight, try straps.</span></div>
-        <div class="row"><span class="tag fix">Note</span><span><b>Left knee a bit stiff.</b> Longer warm-up next session; tell me if it's worse.</span></div>
+        <div class="row"><span class="tag up">Up</span><span><b>Bench 77.5 × 8, 8, 8, 8.</b> Every rep. Next time 80.</span></div>
+        <div class="row"><span class="tag hold">Hold</span><span><b>Incline 57.5 × 10, 10, 8.</b> Last set short. Same weight.</span></div>
+        <div class="row"><span class="tag next">Next</span><span><b>Pull Day, Wednesday.</b> I'll have it ready.</span></div>
       </div></div>
     </div>
 
     <div class="beat">
       <div><span class="label">Any time · the full app</span><h3>Everything else, in your browser</h3>
         <p>Your history, a muscle map of what you trained, 1RM curves per lift, and 5,600 exercises with animations, all in the full IronWill app. Ask your AI how you're doing, or open the app from the log page.</p>
-        <span class="said">How is my bench progressing?</span></div>
-      <div class="panel pic"><img src="img/app-signin.png" alt="The full IronWill app's sign-in screen" width="1000" height="1440" loading="lazy"></div>
+        <a class="btn btn-secondary btn-sm" href="https://app.ironwill.fit" target="_blank" rel="noopener">Open app</a></div>
     </div>
   </div>
 </div></section>
