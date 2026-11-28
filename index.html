@@ -78,29 +78,27 @@ h1 span { color: var(--accent); }
 .ai { font-size: 14px; color: var(--secondary); line-height: 1.5; }
 .ai b { color: var(--fg); font-weight: 600; }
 .embed { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
-/* The phone plays the chat: typed message, the AI thinking, its reply, the log page. Without JS
-   (no data-stage) or with reduced motion, it is the finished conversation. Every piece keeps its
-   place while hidden, so nothing around the phone moves. */
-.ai-slot { position: relative; }
-.thinking { position: absolute; inset: 0 auto auto 0; display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .25s; }
+/* One conversation that plays out: Sunday's routine, then Monday's workout, scrolling like a chat.
+   Without JS or with reduced motion it shows Monday's exchange, finished. */
+.viewport { overflow: hidden; }
+.convo .day1, .thinking { display: none; }
+.screen.playing .convo > * { display: none; }
+.screen.playing .convo > .on { display: block; animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+.screen.playing .convo > .thinking.on { display: flex; }
+.screen.playing .convo > .when.on { display: block; }
+.screen.playing .convo > .me.on { display: block; transform-origin: right bottom; }
+.convo > .when { align-self: center; }
+.convo > .me { align-self: flex-end; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.screen.fade .viewport { opacity: 0; transition: opacity .5s; }
+.viewport { transition: opacity .5s; }
+.screen.playing .convo { transition: transform .6s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.thinking { align-items: center; gap: 9px; font-size: 13px; color: var(--muted); }
 .dots { display: inline-flex; gap: 4px; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: dot 1s infinite ease-in-out; }
 .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
-.screen[data-stage] .me, .screen[data-stage] .ai, .screen[data-stage] .embed { opacity: 0; transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .2, 1); }
-.screen[data-stage] .me { transform: translateY(8px) scale(.96); transform-origin: right bottom; }
-.screen[data-stage] .embed { transform: translateY(24px); }
-.screen[data-stage="2"] .me, .screen[data-stage="3"] .me, .screen[data-stage="4"] .me, .screen[data-stage="5"] .me { opacity: 1; transform: none; }
-.screen[data-stage="3"] .thinking { opacity: 1; }
-.screen[data-stage="4"] .ai, .screen[data-stage="5"] .ai { opacity: 1; }
-.screen[data-stage="5"] .embed { opacity: 1; transform: none; }
-.screen[data-stage="0"] .me, .screen[data-stage="0"] .ai, .screen[data-stage="0"] .embed { transition: opacity .4s; }
-/* Two scenes share one cell, so the phone is as tall as the taller one and never resizes. */
-.scenes { display: grid; }
-.scenes > .convo { grid-area: 1 / 1; transition: opacity .45s; }
-.screen:not([data-scene]) .convo[data-scene="1"], .screen[data-scene="2"] .convo[data-scene="1"], .screen[data-scene="1"] .convo[data-scene="2"] { visibility: hidden; opacity: 0; }
-.screen.leaving .convo { opacity: 0; }
-.when { align-self: center; font-size: 11px; letter-spacing: .04em; color: var(--dim); text-transform: uppercase; font-family: var(--mono, ui-monospace, monospace); }
+.when { font-size: 11px; letter-spacing: .04em; color: var(--dim); text-transform: uppercase; font-family: var(--mono); padding-top: 4px; }
 .plan { background: var(--surface); padding: 12px 12px 10px; font-size: 12.5px; }
 .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; }
 .plan-head b { font-size: 14px; }
@@ -284,32 +282,24 @@ footer a { color: var(--muted); }
   <div class="phone" aria-label="A conversation: you ask your AI for a 3-day routine, then for today's workout, and the IronWill log page appears in the chat">
     <div class="screen">
       <div class="screen-top"><i></i>Your AI · with IronWill</div>
-      <div class="scenes">
-      <div class="convo" data-scene="1">
-        <div class="when">Sunday</div>
-        <div class="me">Set up a 3-day routine to build muscle</div>
-        <div class="ai-slot">
-          <div class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
-          <div class="ai"><b>Done: Push / Pull / Legs.</b> Saved to IronWill. When you hit the top of the range on every set, the weight goes up.</div>
-        </div>
-        <div class="embed plan">
+      <div class="viewport"><div class="convo">
+        <div class="when day1">Sunday</div>
+        <div class="me day1">Set up a 3-day routine to build muscle</div>
+        <div class="thinking" data-t="1" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+        <div class="ai day1"><b>Done: Push / Pull / Legs.</b> Saved to IronWill. When you hit the top of the range on every set, the weight goes up.</div>
+        <div class="embed plan day1">
           <div class="plan-head"><b>Push / Pull / Legs</b><span>3 days · saved</span></div>
           <div class="plan-day"><span class="d">Mon</span><div><b>Push</b><small>Bench press 4×6–8 · Incline bench 3×8–10 · DB overhead press 3×8–10 · Lateral raise 3×12–15</small></div></div>
           <div class="plan-day"><span class="d">Wed</span><div><b>Pull</b><small>Pull-up 4×6–10 · Barbell row 4×6–10 · Face pull 3×12–15 · Curl 3×8–12</small></div></div>
           <div class="plan-day"><span class="d">Fri</span><div><b>Legs</b><small>Squat 4×5–8 · Romanian deadlift 3×8–10 · Leg press 3×10–12 · Calf raise 3×12–15</small></div></div>
           <div class="plan-rule"><span>↑</span> Top of the range on every set → add weight</div>
         </div>
-      </div>
-      <div class="convo" data-scene="2">
-        <div class="when">Monday · at the gym</div>
-        <div class="me">Let's work out now</div>
-        <div class="ai-slot">
-          <div class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
-          <div class="ai"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
-        </div>
-        <div class="embed"><img src="img/log-page.png" alt="The IronWill log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
-      </div>
-      </div>
+        <div class="when day2">Monday · at the gym</div>
+        <div class="me day2">Let's work out now</div>
+        <div class="thinking" data-t="2" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+        <div class="ai day2"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
+        <div class="embed day2"><img src="img/log-page.png" alt="The IronWill log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
+      </div></div>
       <div class="composer" aria-hidden="true"><span class="typed"></span><span class="caret"></span><span class="ph">Reply to your coach…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
     </div>
   </div>
@@ -465,37 +455,59 @@ document.addEventListener('click', async e => {
 })();
 </script>
 <script>
-// Hero phone, two scenes on a loop: Sunday the AI sets up a routine, Monday it opens the log page.
+// Hero phone: one chat on a loop. Sunday the AI sets up a routine; Monday, in the same chat, it
+// opens the log page. New messages push older ones up, like a chat app.
 (() => {
   const screen = document.querySelector('.phone .screen');
   if (!screen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vp = screen.querySelector('.viewport'), convo = vp.firstElementChild, items = [...convo.children];
   const box = screen.querySelector('.composer'), typed = box.querySelector('.typed');
-  const SCENES = [
-    { text: 'Set up a 3-day routine to build muscle', working: 'Saving your routine' },
-    { text: "Let's work out now", working: 'Opening your workout' },
-  ];
+  const pick = sel => convo.querySelector(sel);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(screen);
-  const stage = n => { screen.dataset.stage = n; };
-  async function scene(i) {
-    const { text, working } = SCENES[i];
-    const label = screen.querySelector(`.convo[data-scene="${i + 1}"] .think-label`);
-    stage(0); screen.dataset.scene = i + 1; screen.classList.remove('leaving');
-    typed.textContent = ''; box.classList.remove('has-text'); box.classList.add('focus'); label.textContent = 'Thinking';
-    await wait(900);
-    while (!visible || document.hidden) await wait(500);
+  // The window is as tall as Monday's exchange (what shows without JS), so the page never moves.
+  const fit = () => { screen.classList.remove('playing'); vp.style.height = ''; vp.style.height = convo.offsetHeight + 'px'; screen.classList.add('playing'); };
+  // Newest message at the bottom: slide the whole conversation up by whatever overflows.
+  const toBottom = () => { convo.style.transform = `translateY(${-Math.max(0, convo.offsetHeight - vp.clientHeight)}px)`; };
+  const show = el => { el.classList.add('on'); toBottom(); };
+  const hide = el => el.classList.remove('on');
+  async function type(text) {
+    box.classList.add('focus');
+    await wait(700);
     for (let k = 1; k <= text.length; k++) { typed.textContent = text.slice(0, k); box.classList.add('has-text'); await wait(45 + Math.random() * 60); }
-    await wait(500);
-    typed.textContent = ''; box.classList.remove('has-text', 'focus'); stage(2);
-    await wait(500); stage(3);
-    await wait(1200); label.textContent = working;
-    await wait(1300); stage(4);
-    await wait(600); stage(5);
-    await wait(i === 0 ? 5000 : 6500);
-    screen.classList.add('leaving'); await wait(450);
+    await wait(450);
+    typed.textContent = ''; box.classList.remove('has-text', 'focus');
   }
-  (async () => { for (;;) for (let i = 0; i < SCENES.length; i++) await scene(i); })();
+  async function exchange(day, text, working) {
+    await type(text);
+    show(pick(`.me.${day}`));
+    await wait(450);
+    const th = pick(`.thinking[data-t="${day.slice(-1)}"]`), label = th.querySelector('.think-label');
+    label.textContent = 'Thinking'; show(th);
+    await wait(1200); label.textContent = working;
+    await wait(1300); hide(th);
+    show(pick(`.ai.${day}`));
+    await wait(650); show(pick(`.embed.${day}`));
+  }
+  async function loop() {
+    for (;;) {
+      while (!visible || document.hidden) await wait(500);
+      items.forEach(hide); convo.style.transition = 'none'; toBottom(); convo.offsetHeight; convo.style.transition = ''; screen.classList.remove('fade');
+      await wait(300);
+      show(pick('.when.day1'));
+      await exchange('day1', 'Set up a 3-day routine to build muscle', 'Saving your routine');
+      await wait(3200);
+      show(pick('.when.day2'));
+      await wait(500);
+      await exchange('day2', "Let's work out now", 'Opening your workout');
+      await wait(6500);
+      screen.classList.add('fade'); await wait(550);
+    }
+  }
+  fit();
+  addEventListener('resize', () => { fit(); toBottom(); });
+  loop();
 })();
 </script>
 </body>
