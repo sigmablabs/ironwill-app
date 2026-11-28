@@ -9,43 +9,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <style>
-/* Same design system as hyperstation.app (a sibling project): charcoal ground, Inter, mint accent,
-   pill buttons, big rounded cards holding small product UIs, a centred hero with a flow diagram. */
+/* THEME from the sibling project hyperstation.app (colours, Inter, pill buttons, card surfaces).
+   LAYOUT is Iron Will's own: a split hero with the conversation on a phone, a week of training as a
+   timeline down the page, a setup checklist beside a sticky intro, prompts as chat bubbles. */
 :root {
   --bg: #1a1a1a; --surface: #212121; --surface-raised: #262626; --inset: #141414;
   --fg: #ffffff; --secondary: #dcdcdc; --muted: #979797; --dim: #6a6a6a;
   --line: rgba(255, 255, 255, 0.08); --line-strong: rgba(255, 255, 255, 0.14);
   --light: #f0f0f0; --on-light: #141414;
   --accent: #3fd4a6; --accent-soft: rgba(63, 212, 166, 0.14); --red: #ef6f7b;
-  --max: 1280px; --gutter: clamp(20px, 4vw, 48px); --card-radius: 28px;
+  --max: 1200px; --gutter: clamp(20px, 4vw, 48px);
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); font-feature-settings: "cv11", "ss01";
-  -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--fg); }
-code { font-family: var(--mono); }
 .wrap { width: min(100%, var(--max)); margin: 0 auto; padding: 0 var(--gutter); }
+.label { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 
-/* Nav */
-.nav { position: sticky; top: 0; z-index: 10; background: rgba(26, 26, 26, .72); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid var(--line); }
-.nav-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 72px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; justify-self: start; }
-.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: #000; border: 1px solid var(--line-strong); display: grid; place-items: center; }
-.brand-mark svg { width: 17px; height: 17px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
-.nav-links { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03); }
-.nav-links a { color: var(--muted); font-size: 14px; text-decoration: none; padding: 7px 14px; border-radius: 999px; }
-.nav-links a:hover { color: var(--fg); background: rgba(255, 255, 255, .06); }
-.nav-actions { display: flex; gap: 8px; justify-self: end; }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 999px;
-  font: inherit; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .2s, border-color .2s, transform .12s; }
+/* Buttons (theme) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .2s, border-color .2s, transform .12s; }
 .btn:active { transform: scale(.97); }
 .btn-sm { height: 38px; padding: 0 17px; font-size: 13px; }
 .btn-lg { height: 48px; padding: 0 24px; font-size: 15px; }
@@ -54,403 +42,300 @@ code { font-family: var(--mono); }
 .btn-secondary { color: var(--secondary); border-color: var(--line-strong); background: rgba(255, 255, 255, .03); }
 .btn-secondary:hover { border-color: rgba(255, 255, 255, .3); color: var(--fg); }
 
-/* Hero */
-.hero { position: relative; isolation: isolate; padding: clamp(36px, 4vw, 56px) 0 0; }
-.hero-grid { position: absolute; inset: -72px 0 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(90deg, rgba(63, 212, 166, .07) 1px, transparent 1px), linear-gradient(rgba(63, 212, 166, .07) 1px, transparent 1px);
-  background-size: 48px 48px; -webkit-mask-image: radial-gradient(70% 50% at 50% 28%, #000 30%, transparent 100%); mask-image: radial-gradient(70% 50% at 50% 28%, #000 30%, transparent 100%); }
-.hero-inner { text-align: center; padding-bottom: 64px; display: flex; flex-direction: column; align-items: center; }
-.badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 28px; padding: 4px 12px 4px 4px; border: 1px solid var(--line-strong); border-radius: 999px;
-  background: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .03)); box-shadow: inset 0 1px rgba(255, 255, 255, .2);
-  font-size: 11px; font-weight: 500; line-height: 1; color: var(--secondary); white-space: nowrap; }
-.badge-chip { display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border-radius: 999px; background: var(--light); color: var(--on-light);
-  font: 600 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.badge-sep { width: 1px; height: 12px; background: var(--line-strong); }
-.badge-dim { color: var(--muted); }
-h1 { font-size: clamp(44px, 7.4vw, 92px); line-height: 1; letter-spacing: -.045em; font-weight: 600; margin: 0; text-wrap: balance; }
-.lede { max-width: 720px; color: var(--secondary); font-size: clamp(17px, 2vw, 20px); line-height: 1.6; text-wrap: pretty; margin: 28px auto 34px; }
-.lede b { color: var(--fg); font-weight: 500; }
-.ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(26, 26, 26, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
+.brand-mark svg { width: 17px; height: 17px; fill: none; stroke: var(--on-light); stroke-width: 2.6; stroke-linecap: round; }
+.top nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+.top nav a.btn { color: var(--on-light); }
 
-/* Flow: you + your AI -> app in the chat -> your training data */
-.flow { display: grid; grid-template-columns: 196px 92px minmax(0, 520px) 92px 196px; justify-content: center; align-items: stretch; width: min(100%, 1240px); margin: 0 auto; padding: 0 var(--gutter); }
-.flow-in { display: grid; grid-template-rows: 1fr 1fr; }
-.flow-in .node, .flow-end .node { align-self: center; }
-.flow-end { display: flex; align-items: center; }
-.node { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: inset 0 1px rgba(255, 255, 255, .06); }
-.node-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--inset); border: 1px solid var(--line); }
-.node-icon svg { width: 16px; height: 16px; fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.node-text { display: flex; flex-direction: column; line-height: 1.25; text-align: left; }
-.node-text b { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
-.node-text small { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-out infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(63, 212, 166, .5); } 100% { box-shadow: 0 0 0 10px rgba(63, 212, 166, 0); } }
-.wire { width: 100%; height: 100%; overflow: visible; }
-.wire path { fill: none; stroke: #4a4a4a; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 2 6; stroke-linecap: round; animation: wireflow 1s linear infinite; }
-@keyframes wireflow { to { stroke-dashoffset: -8; } }
-.shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--inset); }
-.flow-app { position: relative; align-self: center; overflow: visible; box-shadow: 0 40px 120px -40px rgba(0, 0, 0, .8); }
-.chat { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-.bubble { align-self: flex-end; max-width: 80%; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 9px 14px; font-size: 14px; color: var(--secondary); }
-.reply { font-size: 14px; color: var(--muted); line-height: 1.5; text-align: left; }
-.reply b { color: var(--fg); font-weight: 500; }
-.embed { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); }
-.flow-tag { position: absolute; left: 0; top: -38px; display: flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 12px; font-weight: 500; color: var(--secondary); }
-.flow-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.wire-out { position: relative; align-self: center; height: 64px; margin: 0 8px; }
-.wire-out .line { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: repeating-linear-gradient(90deg, #4a4a4a 0 3px, transparent 3px 8px); background-size: 8px 100%; animation: lineflow 1s linear infinite; }
-@keyframes lineflow { to { background-position: 8px 0; } }
-.packet { position: absolute; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 4px 9px; border-radius: 999px; background: var(--surface-raised); border: 1px solid var(--line-strong); font-size: 11px; font-weight: 500; opacity: 0; }
-.p-out { animation: out 4s ease-in-out infinite; }
-.p-back { color: var(--accent); animation: back 4s ease-in-out 2s infinite; }
-@keyframes out { 0% { left: 18%; top: 30%; opacity: 0; } 12% { opacity: 1; } 40% { left: 82%; top: 30%; opacity: 1; } 48%, 100% { left: 82%; top: 30%; opacity: 0; } }
-@keyframes back { 0% { left: 82%; top: 70%; opacity: 0; } 12% { opacity: 1; } 40% { left: 18%; top: 70%; opacity: 1; } 48%, 100% { left: 18%; top: 70%; opacity: 0; } }
+/* Hero: pitch left, the conversation on a phone right */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 112px); }
+h1 { font-size: clamp(44px, 6.2vw, 80px); line-height: .98; letter-spacing: -.045em; font-weight: 600; margin: 18px 0 24px; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lede { color: var(--secondary); font-size: clamp(17px, 1.6vw, 19px); max-width: 33em; margin: 0 0 32px; text-wrap: pretty; }
+.ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.facts li::before { content: "✓  "; color: var(--accent); }
+.phone { justify-self: center; width: min(100%, 390px); background: #0c0c0c; border: 1px solid var(--line-strong); border-radius: 44px; padding: 14px; box-shadow: 0 50px 120px -40px rgba(0, 0, 0, .9), inset 0 1px rgba(255, 255, 255, .06); }
+.screen { background: var(--bg); border-radius: 32px; overflow: hidden; }
+.screen-top { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.screen-top i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.convo { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.me { align-self: flex-end; max-width: 82%; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 18px 18px 4px 18px; padding: 9px 14px; font-size: 14px; }
+.ai { font-size: 14px; color: var(--secondary); line-height: 1.5; }
+.ai b { color: var(--fg); font-weight: 600; }
+.embed { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
 
-/* Ticker */
-.ticker { overflow: hidden; margin-top: 104px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.ticker-track { display: flex; gap: 10px; width: max-content; list-style: none; margin: 0; padding: 0; animation: ticker 90s linear infinite; }
-.ticker-track li { padding: 9px 16px; white-space: nowrap; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-.ticker-track li b { color: var(--fg); font-weight: 500; }
-@keyframes ticker { to { transform: translateX(-50%); } }
+/* Week timeline */
+section { padding-block: clamp(72px, 9vw, 120px) 0; }
+h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.04em; font-weight: 600; margin: 12px 0 16px; text-wrap: balance; }
+.intro { color: var(--secondary); font-size: 18px; max-width: 36em; margin: 0; }
+.week { position: relative; margin-top: 56px; display: grid; gap: 28px; }
+.week::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), rgba(63, 212, 166, .1)); }
+.beat { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-left: 52px; }
+.beat > div:first-child { padding-top: 2px; }
+.beat::before { content: ""; position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.beat h3 { font-size: 26px; letter-spacing: -.03em; font-weight: 600; margin: 8px 0 10px; }
+.beat p { color: var(--muted); margin: 0 0 12px; max-width: 32em; }
+.beat .said { display: inline-block; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 8px 14px; font-size: 14px; color: var(--fg); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; min-width: 0; box-shadow: inset 0 1px rgba(255, 255, 255, .04); }
+.panel.pic { padding: 12px; max-width: 420px; justify-self: start; }
+.panel.pic img { border-radius: 14px; }
+.prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.prog-head b { font-size: 17px; letter-spacing: -.02em; }
+.prog-head span { font-size: 12px; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.day { background: var(--inset); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; min-width: 0; }
+.day b { display: block; font-size: 13px; margin-bottom: 6px; }
+.day div { color: var(--secondary); display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-top: 1px solid var(--line); }
+.day div:first-of-type { border-top: 0; }
+.day small { color: var(--muted); white-space: nowrap; }
+.rule { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.rule em { color: var(--accent); font-style: normal; }
+.review { display: grid; gap: 10px; font-size: 14px; }
+.review .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--inset); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.review .tag { font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.tag.up { color: var(--accent); border-color: rgba(63, 212, 166, .4); }
+.tag.hold { color: #f2c46b; border-color: rgba(242, 196, 107, .4); }
+.tag.fix { color: var(--red); border-color: rgba(239, 111, 123, .4); }
+.review .row span:last-child { color: var(--secondary); }
+.review .row b { color: var(--fg); font-weight: 600; }
 
-/* Sections */
-section { padding: clamp(88px, 10vw, 140px) 0 0; }
-.head { text-align: center; max-width: 780px; margin: 0 auto 48px; }
-.head.left { text-align: left; margin-left: 0; }
-h2 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.02; letter-spacing: -.04em; font-weight: 600; margin: 0 0 18px; text-wrap: balance; }
-.head p { color: var(--secondary); font-size: 18px; margin: 0; text-wrap: pretty; }
-
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); padding: 28px; min-width: 0; box-shadow: inset 0 1px rgba(255, 255, 255, .04); }
-.card h3 { font-size: 22px; line-height: 1.15; letter-spacing: -.02em; font-weight: 600; margin: 18px 0 8px; }
-.card p { color: var(--muted); margin: 0; font-size: 15px; }
-.mini { background: var(--inset); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-size: 13px; }
-.mini .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); color: var(--secondary); }
-.mini .row:first-child, .mini .lbl + .row { border-top: 0; }
-.mini .ok { color: var(--accent); }
-.mini .bad { color: var(--red); }
-.mini .lbl { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-.bar { height: 4px; border-radius: 999px; background: var(--surface-raised); margin: 2px 0 6px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
-
-/* Loop: plan, log, review, adjust */
-.loop { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-.loop-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.step { background: var(--inset); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-.step b { font-size: 16px; }
-.step .tags { font: 11px var(--mono); color: var(--accent); margin: 4px 0 8px; letter-spacing: .02em; }
-.step p { margin: 0; color: var(--muted); font-size: 14px; }
-.foot { margin-top: 18px !important; }
-.loop-pic .shot { border-radius: 16px; max-width: 340px; margin: 0 auto; }
-
-/* Hosts */
-.hosts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.host { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.host-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.host-head b { font-size: 16px; }
-.pill { font: 600 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 8px; }
-.pill.mint { color: var(--accent); border-color: rgba(63, 212, 166, .35); }
-.term { background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: 12px/1.5 var(--mono); color: var(--secondary); overflow-wrap: anywhere; }
-.term span { color: var(--dim); }
-
-/* Why */
-.why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.why .card { padding: 20px; border-radius: 24px; display: flex; flex-direction: column; }
-.why .card h3 { margin-top: 20px; }
-.why .card.hl { background: linear-gradient(180deg, #c8f5e5, #a6ecd4); color: var(--on-light); border-color: transparent; }
-.why .card.hl p { color: #2c4a3f; }
-.why .card.hl .mini { background: rgba(255, 255, 255, .7); border-color: rgba(0, 0, 0, .06); }
-.why .card.hl .mini .row { color: #1f3a31; border-color: rgba(0, 0, 0, .07); }
-.why .card.hl .mini .ok { color: #0e7a58; }
-.fine { text-align: center; color: var(--dim); font-size: 13px; margin: 22px auto 0; max-width: 860px; }
-
-/* Set up */
-.switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03); margin: 0 auto 36px; }
+/* Setup */
+.setup { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.setup-intro { position: sticky; top: 96px; }
+.switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03); margin-top: 24px; }
 .switch label { cursor: pointer; padding: 9px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .switch-in { position: absolute; opacity: 0; pointer-events: none; }
-#h-claude:checked ~ .switch-row label[for="h-claude"], #h-chatgpt:checked ~ .switch-row label[for="h-chatgpt"] { background: var(--light); color: var(--on-light); }
-.switch-row { text-align: center; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
-.steps > li.for-claude, .steps > li.for-chatgpt { display: none; }
-#h-claude:checked ~ .steps > li.for-claude, #h-chatgpt:checked ~ .steps > li.for-chatgpt { display: grid; }
-.steps > li { counter-increment: step; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px 28px; }
-.steps > li > div { min-width: 0; }
-.steps h3 { font-size: 22px; letter-spacing: -.02em; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 12px; }
-.steps h3::before { content: counter(step); flex: none; width: 30px; height: 30px; border-radius: 999px; background: var(--light); color: var(--on-light); font-size: 14px; font-weight: 600; display: grid; place-items: center; letter-spacing: 0; }
-.steps p { color: var(--secondary); margin: 0 0 10px; font-size: 15px; }
-.steps p:last-child { margin-bottom: 0; }
-.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 14px; font-size: 13px; }
-.path span { background: var(--inset); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; color: var(--fg); }
+#h-claude:checked ~ .setup .switch label[for="h-claude"], #h-chatgpt:checked ~ .setup .switch label[for="h-chatgpt"] { background: var(--light); color: var(--on-light); }
+.need { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+.need li::before { content: "•  "; color: var(--accent); }
+.checklist { list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line); }
+.checklist > li.for-claude, .checklist > li.for-chatgpt { display: none; }
+#h-claude:checked ~ .setup .checklist > li.for-claude, #h-chatgpt:checked ~ .setup .checklist > li.for-chatgpt { display: grid; }
+.checklist > li { counter-increment: s; grid-template-columns: 40px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.checklist > li::before { content: counter(s, decimal-leading-zero); font: 600 13px var(--mono); color: var(--accent); padding-top: 4px; }
+.checklist h3 { font-size: 19px; letter-spacing: -.02em; font-weight: 600; margin: 0 0 8px; }
+.checklist p { color: var(--secondary); margin: 0 0 10px; font-size: 15px; }
+.checklist p:last-child { margin-bottom: 0; }
+.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 12px; font-size: 13px; }
+.path span { background: var(--inset); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; }
 .path i { color: var(--dim); font-style: normal; }
-.fields { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 14px; align-items: center; margin: 6px 0 14px; font-size: 14px; }
+.fields { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 12px; align-items: center; margin: 4px 0 12px; font-size: 14px; }
 .fields b { color: var(--muted); font-weight: 500; }
 .copy { display: flex; gap: 8px; align-items: center; min-width: 0; }
-.copy code { flex: 1; min-width: 0; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: var(--secondary); overflow-wrap: anywhere; }
+.copy code { flex: 1; min-width: 0; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 13px var(--mono); color: var(--secondary); overflow-wrap: anywhere; }
 .cbtn { font: 500 12px var(--sans); height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--secondary); cursor: pointer; flex: none; }
 .cbtn.done { background: var(--accent); color: var(--on-light); border-color: var(--accent); }
-.note { border: 1px solid rgba(63, 212, 166, .28); background: var(--accent-soft); color: #bdf2df !important; border-radius: 14px; padding: 10px 14px; font-size: 14px !important; margin-top: 12px !important; }
-.pics { display: flex; gap: 10px; }
-.pics .shot { width: 190px; border-radius: 14px; }
-.say { display: flex; align-items: center; gap: 10px; background: var(--inset); border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 16px; margin: 10px 0; font-weight: 500; font-size: 15px; }
-.say span { flex: 1; min-width: 0; }
-.say span::before { content: "› "; color: var(--accent); }
-.fallback { text-align: center; color: var(--muted); font-size: 14px; max-width: 760px; margin: 22px auto 0; }
+.note { font-size: 14px !important; color: var(--muted) !important; }
+.shots { display: flex; gap: 10px; margin-top: 12px; }
+.shots img { width: 150px; border-radius: 12px; border: 1px solid var(--line-strong); }
 
-/* Prompts */
-.prompts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-
-/* Free */
-.free { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.free .big { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: 1; margin: 8px 0 12px; }
-.free .lbl { color: var(--muted); font-size: 13px; }
-.free ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
-.free li { display: flex; gap: 10px; color: var(--secondary); font-size: 15px; }
-.free li::before { content: "✓"; color: var(--accent); font-weight: 600; }
+/* Prompts as bubbles */
+.bubbles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+.bubbles button { font: 500 15px var(--sans); color: var(--fg); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 10px 16px; cursor: pointer; }
+.bubbles button:hover { border-color: var(--line-strong); }
+.bubbles button.done { background: var(--accent); color: var(--on-light); }
+.hint { color: var(--dim); font-size: 13px; margin-top: 14px; }
 
 /* FAQ */
-.faq { max-width: 860px; margin: 0 auto; }
-.faq details { border-top: 1px solid var(--line); padding: 20px 0; }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; font-size: 17px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; }
-.faq details[open] summary::after { content: "–"; }
-.faq p { color: var(--muted); margin: 12px 0 0; }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+.faq div { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; }
+.faq b { display: block; font-size: 16px; margin-bottom: 6px; letter-spacing: -.01em; }
+.faq p { color: var(--muted); margin: 0; font-size: 15px; }
 
-/* CTA + footer */
-.final { text-align: center; }
-.final h2 { margin-bottom: 26px; }
-footer { border-top: 1px solid var(--line); margin-top: clamp(88px, 10vw, 140px); padding: 40px 0 56px; color: var(--dim); font-size: 13px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-footer p { margin: 0 0 6px; max-width: 640px; }
+/* Closing + footer */
+.closing { margin-top: clamp(72px, 9vw, 120px); background: var(--surface); border: 1px solid var(--line); border-radius: 32px; padding: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.closing h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); }
+footer { color: var(--dim); font-size: 13px; padding: 40px 0 56px; }
+footer p { margin: 0 0 6px; }
 footer a { color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) {
-  .wire path, .wire-out .line, .pulse, .ticker-track { animation: none; }
-  .p-out, .p-back { animation: none; opacity: 1; }
-  .p-out { left: 50%; top: 30%; } .p-back { left: 50%; top: 70%; }
-}
-@media (max-width: 1100px) {
-  .flow { grid-template-columns: minmax(0, 520px); }
-  .flow-in { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 28px; }
-  .flow-app { margin-top: 52px; }
-  .wire-in { display: none; }
-  .wire-out { height: 56px; width: 100px; justify-self: center; margin: 0; }
-  .wire-out .line { left: 50%; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; background: repeating-linear-gradient(180deg, #4a4a4a 0 3px, transparent 3px 8px); background-size: 100% 8px; animation: none; }
-  .packet { display: none; }
-  .flow-end { justify-content: center; }
-  .why { grid-template-columns: 1fr 1fr; }
-  .loop { grid-template-columns: 1fr; }
-}
-@media (max-width: 860px) {
-  .nav-links { display: none; }
-  .nav-inner { grid-template-columns: 1fr auto; }
-  .hosts { grid-template-columns: 1fr; }
-  .steps > li { grid-template-columns: 1fr; }
-  .pics .shot { width: calc(50% - 5px); max-width: 220px; }
-  .prompts, .free { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .hero, .setup { grid-template-columns: 1fr; }
+  .setup-intro { position: static; }
+  .beat { grid-template-columns: 1fr; }
+  .panel.pic { max-width: 360px; }
+  .faq { grid-template-columns: 1fr; }
+  .closing { grid-template-columns: 1fr; }
+  .top nav a:not(.btn) { display: none; }
 }
 @media (max-width: 560px) {
-  .why, .loop-steps { grid-template-columns: 1fr; }
-  .flow-in { grid-template-columns: 1fr; }
+  .days { grid-template-columns: 1fr; }
   .fields { grid-template-columns: 1fr; }
-  .steps > li { padding: 22px 20px; }
-  .nav-actions .btn-secondary { display: none; }
+  .beat { padding-left: 40px; }
+  .shots img { width: calc(50% - 5px); }
 }
 </style>
 </head>
 <body>
-<nav class="nav"><div class="wrap nav-inner">
-  <a class="brand" href="#top" aria-label="Iron Will home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>Iron Will</a>
-  <div class="nav-links"><a href="#how">How it works</a><a href="#ai">Your AI</a><a href="#setup">Set up</a><a href="#faq">FAQs</a></div>
-  <div class="nav-actions"><a class="btn btn-primary btn-sm" href="#setup">Get started</a><a class="btn btn-secondary btn-sm" href="https://github.com/sigmablabs/ironwill-app" target="_blank" rel="noopener">GitHub</a></div>
-</div></nav>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>Iron Will</a>
+  <nav><a href="#week">How it works</a><a href="#setup">Set up</a><a href="#faq">FAQ</a><a class="btn btn-primary btn-sm" href="#setup">Get started</a></nav>
+</div></header>
 
-<header class="hero" id="top">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <div class="badge"><span class="badge-chip">Beta</span><span>Free</span><span class="badge-sep"></span><span class="badge-dim">Works in ChatGPT and Claude</span></div>
-    <h1>The strength coach<br>inside your own AI.</h1>
-    <p class="lede">Plug Iron Will into <b>ChatGPT</b> or <b>Claude</b>. Your AI builds your program and plans each workout. You log every set right in the chat, and it reviews your progress. You never switch apps, and your training data stays in your account.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="#setup">Get started</a><a class="btn btn-secondary btn-lg" href="#how">See how it works</a></div>
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="label">For ChatGPT and Claude</span>
+    <h1>Train with the AI <span>you already use.</span></h1>
+    <p class="lede">Iron Will turns your ChatGPT or Claude into a strength coach that remembers every set. It plans your workouts and shows them right in the chat for you to log at the gym, then reviews how it went.</p>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="#setup">Set it up in 5 minutes</a><a class="btn btn-secondary btn-lg" href="#week">See a week</a></div>
+    <ul class="facts"><li>Free beta</li><li>Sign in with Google</li><li>Works on your phone</li></ul>
   </div>
-
-  <div class="flow" aria-label="You and your AI use Iron Will in the chat, which saves to your training data">
-    <div class="flow-in">
-      <div class="node"><span class="node-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 3.8-5 7-5s5.8 1.5 7 5"/></svg></span><span class="node-text"><b>You</b><small>Train · tick sets</small></span></div>
-      <div class="node"><span class="node-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg></span><span class="node-text"><b>Your AI</b><small>ChatGPT or Claude</small></span></div>
-    </div>
-    <svg class="wire wire-in" viewBox="0 0 92 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25 C 46 25, 46 50, 92 50"/><path d="M0 75 C 46 75, 46 50, 92 50"/></svg>
-    <figure class="shot flow-app">
-      <span class="flow-tag"><span class="dot"></span>Iron Will · in your chat</span>
-      <div class="chat">
-        <div class="bubble">Plan today's workout</div>
-        <div class="reply"><b>Legs, week 1.</b> Squat 2 × 5 at 100 kg, rest 3 min. It's in your app below, so tick sets as you go.</div>
-        <div class="embed"><img src="img/app-today-dark.png" alt="The Iron Will app inside a chat: today's squat sets with targets, ready to tick off" width="840" height="840"></div>
+  <div class="phone" aria-label="A conversation: you ask for today's workout and the Iron Will app appears in the chat">
+    <div class="screen">
+      <div class="screen-top"><i></i>Your AI · with Iron Will</div>
+      <div class="convo">
+        <div class="me">Plan today's workout</div>
+        <div class="ai"><b>Legs, week 1.</b> Squat 2 × 5 at 100 kg. Last time you hit every rep at 97.5, so we go up. Rest 3 minutes.</div>
+        <div class="embed"><img src="img/app-today-dark.png" alt="The Iron Will app in the chat: squat sets with targets, ready to tick off" width="840" height="840"></div>
       </div>
-    </figure>
-    <div class="wire-out" aria-hidden="true"><span class="line"></span><span class="packet p-out">100 × 5 ✓</span><span class="packet p-back">Plan</span></div>
-    <div class="flow-end"><div class="node"><span class="node-icon"><span class="pulse"></span></span><span class="node-text"><b>Your training</b><small>Program · sets · history</small></span></div></div>
-  </div>
-
-  <div class="ticker" aria-hidden="true"><ul class="ticker-track">
-    <li><b>“Plan today's workout”</b></li><li><b>Squat</b> 100 × 5</li><li><b>“The leg press is taken”</b></li><li><b>Bench</b> 82.5 × 8</li><li><b>“Show my progress”</b></li><li><b>RDL</b> 80 × 10</li><li><b>“Review my last 4 weeks”</b></li><li><b>Pull up</b> BW × 8</li><li><b>“Skip today”</b></li><li><b>e1RM</b> +2.9 kg</li>
-    <li><b>“Plan today's workout”</b></li><li><b>Squat</b> 100 × 5</li><li><b>“The leg press is taken”</b></li><li><b>Bench</b> 82.5 × 8</li><li><b>“Show my progress”</b></li><li><b>RDL</b> 80 × 10</li><li><b>“Review my last 4 weeks”</b></li><li><b>Pull up</b> BW × 8</li><li><b>“Skip today”</b></li><li><b>e1RM</b> +2.9 kg</li>
-  </ul></div>
-</header>
-
-<main>
-<section id="how"><div class="wrap">
-  <div class="head"><h2>Plan, log and review,<br>all in one chat</h2><p>Your AI does the thinking. Iron Will keeps the record and shows a small app in the conversation when you need it.</p></div>
-  <div class="loop">
-    <div class="card">
-      <div class="loop-steps">
-        <div class="step"><b>Plan</b><div class="tags">PROGRAM · TARGETS · CUES</div><p>Tell your AI your goals. It writes your program, then each workout with weights to beat.</p></div>
-        <div class="step"><b>Log</b><div class="tags">IN THE CHAT · SET BY SET</div><p>The workout opens in the chat. Tick each set; it saves to your account straight away.</p></div>
-        <div class="step"><b>Review</b><div class="tags">HIT · MISSED · NEXT TIME</div><p>Tap Finish and your AI reviews it: what went well, what changes next session.</p></div>
-        <div class="step"><b>Adjust</b><div class="tags">SWAP · ADD · SKIP</div><p>Machine taken? Shoulder sore? Say so mid-workout and the app updates.</p></div>
-      </div>
-      <p class="foot">Progression, deloads and weekly volume per muscle are built in, so your AI coaches by the same rules every time.</p>
     </div>
-    <div class="card loop-pic"><div class="shot"><img src="img/app-summary-dark.png" alt="Summary tab: last 7 days with a muscle heat map" width="840" height="1520" loading="lazy"></div>
-      <p class="foot" style="text-align:center">“Show my progress”: muscle heat map, strength trend per lift, every workout.</p></div>
+  </div>
+</div>
+
+<section id="week"><div class="wrap">
+  <span class="label">How it works</span>
+  <h2>A week of training,<br>in one chat</h2>
+  <p class="intro">No new app to learn. You talk to your AI; Iron Will keeps the record and shows a small app in the chat when you need it. Sample data below.</p>
+
+  <div class="week">
+    <div class="beat">
+      <div><span class="label">Sunday · plan</span><h3>Your program, written with you</h3>
+        <p>Tell your AI your goal, how many days you train and what equipment you have. It proposes a program and saves it once you agree.</p>
+        <span class="said">I want to get stronger, 3 days a week</span></div>
+      <div class="panel">
+        <div class="prog-head"><b>Pull / Push / Legs</b><span>3 days · kg</span></div>
+        <div class="days">
+          <div class="day"><b>Mon · Legs</b><div>Squat<small>4 × 5–8</small></div><div>RDL<small>3 × 8–10</small></div><div>Leg press<small>3 × 10–12</small></div></div>
+          <div class="day"><b>Wed · Push</b><div>Bench<small>4 × 5–8</small></div><div>Incline DB<small>3 × 8–10</small></div><div>Lateral raise<small>3 × 12–15</small></div></div>
+          <div class="day"><b>Fri · Pull</b><div>Pull-up<small>4 × 6–10</small></div><div>Row<small>4 × 6–10</small></div><div>Curl<small>3 × 8–12</small></div></div>
+        </div>
+        <p class="rule">Hit the top of the range on every set → <em>add weight</em>. Every 6th week → <em>deload</em>.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Monday · log</span><h3>Tick sets right in the chat</h3>
+        <p>At the gym, ask for today's workout. The app shows your sets and targets. Tick each one and it saves straight away. Machine taken? Say so, and the app updates.</p>
+        <span class="said">The leg press is taken, swap it</span></div>
+      <div class="panel pic"><img src="img/app-today-dark.png" alt="Today tab with sets to tick off" width="840" height="840" loading="lazy"></div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Monday · review</span><h3>A real review, set by set</h3>
+        <p>Tap Finish and the app tells your AI. It reads every set, note and how you felt, and tells you what changes next time.</p>
+        <span class="said">I just finished Legs. Please review it.</span></div>
+      <div class="panel"><div class="review">
+        <div class="row"><span class="tag up">Up</span><span><b>Squat 100 × 5, 5, 5.</b> Every rep, even pace. Next time 102.5.</span></div>
+        <div class="row"><span class="tag hold">Hold</span><span><b>RDL 80 × 10, 9.</b> Grip gave out on set 3. Same weight, try straps.</span></div>
+        <div class="row"><span class="tag fix">Note</span><span><b>Left knee a bit stiff.</b> Longer warm-up next session; tell me if it's worse.</span></div>
+      </div></div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Week 4 · progress</span><h3>See what's working</h3>
+        <p>Ask for your progress: a heat map of sets per muscle, your strength trend on every lift, and every workout in History.</p>
+        <span class="said">Show my progress</span></div>
+      <div class="panel pic"><img src="img/app-summary-dark.png" alt="Summary tab: last 7 days with a muscle heat map" width="840" height="1520" loading="lazy"></div>
+    </div>
   </div>
 </div></section>
 
-<section id="ai"><div class="wrap">
-  <div class="head left"><h2>Bring your own AI</h2><p>Use the ChatGPT or Claude subscription you already pay for, on the web, the desktop or your phone. Iron Will is one connector away.</p></div>
-  <div class="hosts">
-    <div class="host"><div class="host-head"><b>Claude</b><span class="pill mint">In-chat app</span></div><div class="term"><span>Settings › Connectors ›</span> Add custom connector</div></div>
-    <div class="host"><div class="host-head"><b>ChatGPT</b><span class="pill mint">In-chat app</span></div><div class="term"><span>Developer mode ›</span> Apps &amp; Connectors › Create</div></div>
-    <div class="host"><div class="host-head"><b>Any MCP client</b><span class="pill">MCP</span></div><div class="term">ymcjbafrzqoxuwdpalgt.supabase.co<span>/functions/v1/</span>mcp</div></div>
+<input class="switch-in" type="radio" name="host" id="h-claude" checked>
+<input class="switch-in" type="radio" name="host" id="h-chatgpt">
+<section id="setup" class="wrap setup">
+  <div class="setup-intro">
+    <span class="label">Set up</span>
+    <h2>Five minutes,<br>once</h2>
+    <p class="intro">Add Iron Will to your AI, sign in, and say hi. Pick yours:</p>
+    <div class="switch" role="radiogroup" aria-label="Your AI"><label for="h-claude">Claude</label><label for="h-chatgpt">ChatGPT</label></div>
+    <ul class="need"><li>Claude, or ChatGPT on a paid plan (developer mode)</li><li>A Google account to sign in</li><li>Free while in beta</li></ul>
   </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head"><h2>Why Iron Will</h2></div>
-  <div class="why">
-    <div class="card"><div class="mini"><div class="lbl">Squat · last session</div><div class="row"><span>97.5 × 5, 5, 5</span><span class="ok">Hit</span></div><div class="row"><span>Next: 100 × 5</span><span class="ok">+2.5 kg</span></div></div>
-      <h3>A coach that remembers</h3><p>Every set you log is there next time. Your AI sets targets from your real history, not guesses.</p></div>
-    <div class="card hl"><div class="mini"><div class="row"><span>Open another app</span><span class="ok">Not needed</span></div><div class="row"><span>Log a set</span><span class="ok">In the chat</span></div><div class="row"><span>Ask why</span><span class="ok">Same chat</span></div></div>
-      <h3>Never leave the chat</h3><p>Plan, log, review and ask questions in one conversation, with the AI you already use.</p></div>
-    <div class="card"><div class="mini"><div class="lbl">Sets per muscle · 7 days</div><div class="row"><span>Glutes</span><span>12</span></div><div class="bar"><i style="width:100%"></i></div><div class="row"><span>Hamstrings</span><span>7</span></div><div class="bar"><i style="width:58%"></i></div></div>
-      <h3>Progress at a glance</h3><p>A muscle heat map, strength trend per lift and full history, whenever you ask.</p></div>
-    <div class="card"><div class="mini"><div class="row"><span>Your program</span><span class="ok">Only you</span></div><div class="row"><span>Your workouts</span><span class="ok">Only you</span></div><div class="row"><span>Sold or shared</span><span class="bad">Never</span></div></div>
-      <h3>Your data, your account</h3><p>Sign in with Google. Each account sees only its own training, enforced by the database.</p></div>
-  </div>
-  <p class="fine">1,100+ exercises with muscles and technique guides · Double progression and deloads · Warm-up, failure and drop sets · Rest timer · Works on your phone at the gym</p>
-</div></section>
-
-<section id="setup"><div class="wrap">
-  <div class="head"><h2>Set up in five minutes</h2><p>Pick the AI you use. You need a Google account to sign in.</p></div>
-  <input class="switch-in" type="radio" name="host" id="h-claude" checked>
-  <input class="switch-in" type="radio" name="host" id="h-chatgpt">
-  <div class="switch-row"><div class="switch" role="radiogroup" aria-label="Your AI"><label for="h-claude">Claude</label><label for="h-chatgpt">ChatGPT</label></div></div>
-  <ol class="steps">
-    <li class="for-claude"><div>
-      <h3>Add Iron Will to Claude</h3>
+  <ol class="checklist">
+    <li class="for-claude"><div><h3>Add the connector</h3>
       <p>On <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> or the Claude desktop app:</p>
       <div class="path"><span>Settings</span><i>›</i><span>Connectors</span><i>›</i><span>Add custom connector</span></div>
       <div class="fields"><b>Name</b><div class="copy"><code>Iron Will</code><button class="cbtn" type="button" data-copy="Iron Will">Copy</button></div>
         <b>URL</b><div class="copy"><code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code><button class="cbtn" type="button" data-copy="https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp">Copy</button></div></div>
-      <p>Click <b>Add</b>. Name it exactly <b>Iron Will</b>.</p></div></li>
-    <li class="for-chatgpt"><div>
-      <h3>Turn on developer mode</h3>
-      <p>Custom apps like Iron Will need ChatGPT's developer mode, available on paid plans. On <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>:</p>
-      <div class="path"><span>Settings</span><i>›</i><span>Apps &amp; Connectors</span><i>›</i><span>Advanced settings</span><i>›</i><span>Developer mode: on</span></div>
-      <p class="note">ChatGPT renames these menus from time to time. Look for “Apps”, “Connectors” and “Developer mode”.</p></div></li>
-    <li class="for-chatgpt"><div>
-      <h3>Add Iron Will to ChatGPT</h3>
+      <p class="note">Name it exactly “Iron Will”.</p></div></li>
+    <li class="for-chatgpt"><div><h3>Turn on developer mode</h3>
+      <p>On <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> (paid plans):</p>
+      <div class="path"><span>Settings</span><i>›</i><span>Apps &amp; Connectors</span><i>›</i><span>Advanced settings</span><i>›</i><span>Developer mode</span></div>
+      <p class="note">Menu names change now and then. Look for “Apps”, “Connectors” and “Developer mode”.</p></div></li>
+    <li class="for-chatgpt"><div><h3>Add the connector</h3>
       <div class="path"><span>Settings</span><i>›</i><span>Apps &amp; Connectors</span><i>›</i><span>Create</span></div>
       <div class="fields"><b>Name</b><div class="copy"><code>Iron Will</code><button class="cbtn" type="button" data-copy="Iron Will">Copy</button></div>
         <b>Description</b><div class="copy"><code>My strength coach and workout log</code><button class="cbtn" type="button" data-copy="My strength coach and workout log">Copy</button></div>
         <b>Server URL</b><div class="copy"><code>https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp</code><button class="cbtn" type="button" data-copy="https://ymcjbafrzqoxuwdpalgt.supabase.co/functions/v1/mcp">Copy</button></div>
         <b>Authentication</b><div>OAuth</div></div>
-      <p>Tick the box to confirm you trust it, then click <b>Create</b>.</p></div></li>
-    <li class="for-claude for-chatgpt"><div>
-      <h3>Sign in and allow</h3>
-      <p>Click <b>Connect</b>. The Iron Will sign-in page opens:</p>
-      <p>1. <b>Continue with Google</b>. Your first sign-in creates your account.<br>2. <b>Allow</b>, so your AI can read and save your training, and only yours.</p>
-      <p class="note">Your data is private to you. Iron Will is in beta, and the app's owner can see the database.</p></div>
-      <div class="pics"><div class="shot"><img src="img/signin-dark.png" alt="Iron Will sign-in page with Continue with Google" width="920" height="1400" loading="lazy"></div><div class="shot"><img src="img/allow-dark.png" alt="Allow access page with Allow and Deny buttons" width="920" height="1400" loading="lazy"></div></div></li>
-    <li class="for-claude"><div>
-      <h3>Meet your coach</h3>
-      <p>Start a <b>new chat</b>. In the tools menu by the message box, make sure <b>Iron Will</b> is on. Then say:</p>
-      <div class="say"><span>Be my Iron Will coach</span><button class="cbtn" type="button" data-copy="Be my Iron Will coach">Copy</button></div>
-      <p>It asks about your goals, experience, training days, equipment and injuries, then proposes a program. Say yes and it's saved.</p></div></li>
-    <li class="for-chatgpt"><div>
-      <h3>Meet your coach</h3>
-      <p>Start a <b>new chat</b>. Click <b>+</b> by the message box, choose <b>Developer mode</b> and select <b>Iron Will</b>. Then say:</p>
-      <div class="say"><span>Be my Iron Will coach</span><button class="cbtn" type="button" data-copy="Be my Iron Will coach">Copy</button></div>
-      <p>It asks about your goals, experience, training days, equipment and injuries, then proposes a program. Say yes and it's saved.</p></div></li>
-    <li class="for-claude for-chatgpt"><div>
-      <h3>Train</h3>
-      <p>At the gym, open the same chat on your phone and say:</p>
-      <div class="say"><span>Plan today's workout</span><button class="cbtn" type="button" data-copy="Plan today's workout">Copy</button></div>
-      <p>The Iron Will app appears with your sets and targets. Tap <b>Start</b>, enter what you lifted and tick each set. <b>Expand</b> opens it full screen. Need a swap? Just tell your coach.</p></div>
-      <div class="pics"><div class="shot"><img src="img/app-today-dark.png" alt="Today tab with sets to tick off" width="840" height="840" loading="lazy"></div></div></li>
-    <li class="for-claude for-chatgpt"><div>
-      <h3>Finish and review</h3>
-      <p>Tap <b>Finish</b>. The app tells your coach, and it reviews the session right there. For the bigger picture:</p>
-      <div class="say"><span>Show my progress</span><button class="cbtn" type="button" data-copy="Show my progress">Copy</button></div>
-      <p>The last 7 days: a muscle heat map, your strength trend per lift and your program. The <b>History</b> tab lists every workout.</p></div>
-      <div class="pics"><div class="shot"><img src="img/app-summary-dark.png" alt="Summary tab with a muscle heat map" width="840" height="1520" loading="lazy"></div></div></li>
+      <p class="note">Tick that you trust it, then Create.</p></div></li>
+    <li class="for-claude for-chatgpt"><div><h3>Sign in and allow</h3>
+      <p>Click <b>Connect</b>, choose <b>Continue with Google</b> (your first sign-in creates your account), then <b>Allow</b>.</p>
+      <p class="note">Your training is private to your account. Iron Will is in beta, and its owner can see the database.</p>
+      <div class="shots"><img src="img/signin-dark.png" alt="Iron Will sign-in page" width="920" height="1400" loading="lazy"><img src="img/allow-dark.png" alt="Allow access page" width="920" height="1400" loading="lazy"></div></div></li>
+    <li class="for-claude"><div><h3>Say hi to your coach</h3>
+      <p>New chat, Iron Will switched on in the tools menu by the message box. Then say <b>“Be my Iron Will coach”</b>. It asks a few questions and builds your program.</p></div></li>
+    <li class="for-chatgpt"><div><h3>Say hi to your coach</h3>
+      <p>New chat → <b>+</b> → <b>Developer mode</b> → select <b>Iron Will</b>. Then say <b>“Be my Iron Will coach”</b>. It asks a few questions and builds your program.</p></div></li>
+    <li class="for-claude for-chatgpt"><div><h3>Train</h3>
+      <p>At the gym, open the same chat and say <b>“Plan today's workout”</b>. Log in the app, tap Finish, and your coach reviews it.</p>
+      <p class="note">Only text, no app? Your client may not show in-chat apps yet. In Claude, the desktop app or Claude Code can install a pinned copy: say “Set up my Iron Will app”.</p></div></li>
   </ol>
-  <p class="fallback">Don't see the app in your chat, only text? Your client may not show in-chat apps yet. In Claude, open the desktop app or Claude Code and say “Set up my Iron Will app” to install a copy you can pin in the sidebar.</p>
-</div></section>
+</section>
 
 <section><div class="wrap">
-  <div class="head"><h2>Just talk to it</h2><p>Normal sentences work. A few to start with:</p></div>
-  <div class="prompts">
-    <div class="say"><span>Show today's workout</span><button class="cbtn" type="button" data-copy="Show today's workout">Copy</button></div>
-    <div class="say"><span>The leg press is taken, swap it</span><button class="cbtn" type="button" data-copy="The leg press is taken, swap it">Copy</button></div>
-    <div class="say"><span>Add one more set of curls</span><button class="cbtn" type="button" data-copy="Add one more set of curls">Copy</button></div>
-    <div class="say"><span>I can't train today, skip it</span><button class="cbtn" type="button" data-copy="I can't train today, skip it">Copy</button></div>
-    <div class="say"><span>Review my last 4 weeks</span><button class="cbtn" type="button" data-copy="Review my last 4 weeks">Copy</button></div>
-    <div class="say"><span>How do I do a Romanian deadlift?</span><button class="cbtn" type="button" data-copy="How do I do a Romanian deadlift?">Copy</button></div>
-    <div class="say"><span>My shoulder hurts on bench, adjust my plan</span><button class="cbtn" type="button" data-copy="My shoulder hurts on bench, adjust my plan">Copy</button></div>
-    <div class="say"><span>Change my program to 4 days a week</span><button class="cbtn" type="button" data-copy="Change my program to 4 days a week">Copy</button></div>
+  <span class="label">Just talk</span>
+  <h2>Say it like you would to a coach</h2>
+  <div class="bubbles">
+    <button type="button" data-copy="Plan today's workout">Plan today's workout</button>
+    <button type="button" data-copy="The leg press is taken, swap it">The leg press is taken, swap it</button>
+    <button type="button" data-copy="Add one more set of curls">Add one more set of curls</button>
+    <button type="button" data-copy="I can't train today, skip it">I can't train today, skip it</button>
+    <button type="button" data-copy="Review my last 4 weeks">Review my last 4 weeks</button>
+    <button type="button" data-copy="How do I do a Romanian deadlift?">How do I do a Romanian deadlift?</button>
+    <button type="button" data-copy="My shoulder hurts on bench, adjust my plan">My shoulder hurts on bench, adjust my plan</button>
+    <button type="button" data-copy="Change my program to 4 days a week">Change my program to 4 days a week</button>
+    <button type="button" data-copy="Show my progress">Show my progress</button>
   </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head"><h2>Free while in beta</h2><p>No subscription and nothing to download. You use the AI plan you already have.</p></div>
-  <div class="free">
-    <div class="card"><div class="lbl">Iron Will</div><div class="big">$0</div><p>Program, workouts, history and the in-chat app, for every session you train.</p></div>
-    <div class="card"><h3 style="margin-top:0">What you need</h3><ul><li>ChatGPT (a paid plan, for developer mode) or Claude</li><li>A Google account to sign in</li><li>Your phone at the gym</li></ul></div>
-  </div>
+  <p class="hint">Tap one to copy it.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <div class="head"><h2>FAQs</h2></div>
+  <span class="label">FAQ</span>
+  <h2>Questions</h2>
   <div class="faq">
-    <details><summary>Who can see my training?</summary><p>Only you: each account sees only its own program and workouts, enforced by the database. Iron Will is in beta, and the app's owner can see the database to keep it running. Nothing is sold or shared.</p></details>
-    <details><summary>Does it work on my phone?</summary><p>Yes. Once connected on the web, Iron Will is available in the ChatGPT and Claude phone apps too. Open the same chat at the gym.</p></details>
-    <details><summary>The app didn't appear, only text</summary><p>Ask “Show today's workout”. If you still only get text, your app or plan may not show in-chat apps yet. In Claude, the desktop app or Claude Code can install a pinned copy (“Set up my Iron Will app”).</p></details>
-    <details><summary>Sign-in expired, or nothing happens after Allow</summary><p>Start again from Connect in your AI's connector settings, and finish the sign-in in one go, in the same browser.</p></details>
-    <details><summary>Is this medical advice?</summary><p>No. Your AI coaches by common strength-training rules. Sharp or worsening pain, numbness, chest pain or dizziness: stop and see a professional.</p></details>
-    <details><summary>How do I disconnect or delete my data?</summary><p>Remove the Iron Will connector in your AI's settings to stop access. To delete your data, open an issue on <a href="https://github.com/sigmablabs/ironwill-app/issues" target="_blank" rel="noopener">GitHub</a> and we'll remove it.</p></details>
+    <div><b>Who can see my training?</b><p>Only you: each account sees only its own program and workouts, enforced by the database. In beta, the app's owner can see the database to keep it running. Nothing is sold or shared.</p></div>
+    <div><b>Does it work on my phone?</b><p>Yes. Connect once on the web, then use the same chat in the ChatGPT or Claude phone app at the gym.</p></div>
+    <div><b>What does it cost?</b><p>Iron Will is free while in beta. You use your own ChatGPT or Claude plan; ChatGPT needs a paid plan for developer mode.</p></div>
+    <div><b>Sign-in expired, or nothing after Allow?</b><p>Start again from Connect in your AI's connector settings and finish in one go, in the same browser.</p></div>
+    <div><b>Is this medical advice?</b><p>No. Sharp or worsening pain, numbness, chest pain or dizziness: stop and see a professional.</p></div>
+    <div><b>How do I leave?</b><p>Remove the connector in your AI's settings. To delete your data, open an issue on <a href="https://github.com/sigmablabs/ironwill-app/issues" target="_blank" rel="noopener">GitHub</a>.</p></div>
   </div>
-</div></section>
 
-<section class="final"><div class="wrap">
-  <h2>Your next workout is<br>one sentence away.</h2>
-  <div class="ctas"><a class="btn btn-primary btn-lg" href="#setup">Get started</a><a class="btn btn-secondary btn-lg" href="https://github.com/sigmablabs/ironwill-app" target="_blank" rel="noopener">View on GitHub</a></div>
+  <div class="closing"><h2>Your next workout is one sentence away.</h2><a class="btn btn-primary btn-lg" href="#setup">Get started</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div><p>Iron Will is open source. Not affiliated with OpenAI or Anthropic. Not medical advice.</p>
-    <p>Exercise data by RepDB (repdb.co), Free Exercise DB (MIT) and Everkinetic (CC BY-SA 4.0). Muscle map from react-body-highlighter (MIT).</p></div>
-  <div><a href="https://github.com/sigmablabs/ironwill-app" target="_blank" rel="noopener">GitHub</a></div>
+  <p>Iron Will is open source: <a href="https://github.com/sigmablabs/ironwill-app" target="_blank" rel="noopener">github.com/sigmablabs/ironwill-app</a>. Not affiliated with OpenAI or Anthropic. Not medical advice.</p>
+  <p>Exercise data by RepDB (repdb.co), Free Exercise DB (MIT) and Everkinetic (CC BY-SA 4.0). Muscle map from react-body-highlighter (MIT).</p>
 </div></footer>
 
 <script>
 document.addEventListener('click', async e => {
   const b = e.target.closest('button[data-copy]');
   if (!b) return;
+  const label = b.textContent;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; b.classList.add('done'); }
-  catch { b.textContent = 'Select & copy'; }
-  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+  catch { return; }
+  setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1400);
 });
 </script>
 </body>
