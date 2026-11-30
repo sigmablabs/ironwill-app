@@ -1,5 +1,680 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iron Will</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#fff;color:#000;padding:20px}@media(prefers-color-scheme:dark){body{background:#000;color:#fff}}main{max-width:420px}h1{margin:0 0 8px}a{color:#0077c8}</style>
-</head><body><main><h1>Iron Will</h1><p>A strength coach that lives in Claude. This site only hosts the sign-in page Claude opens when you connect your Iron Will account. Source: <a href="https://github.com/sigmablabs/ironwill-app">github.com/sigmablabs/ironwill-app</a>.</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IronWill: the strength coach inside your own AI</title>
+<meta name="description" content="IronWill plugs into ChatGPT or Claude. Your AI plans your training, you log every set right in the chat, and it reviews your progress.">
+<link rel="canonical" href="https://www.ironwill.fit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IronWill">
+<meta property="og:title" content="IronWill: the strength coach inside your own AI">
+<meta property="og:description" content="IronWill plugs into ChatGPT or Claude. Your AI plans your training, you log every set right in the chat, and it reviews your progress.">
+<meta property="og:url" content="https://www.ironwill.fit/">
+<meta property="og:image" content="https://www.ironwill.fit/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IronWill: train with the AI you already use, at no extra cost. A saved Push / Pull / Legs plan in the chat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IronWill: the strength coach inside your own AI">
+<meta name="twitter:description" content="IronWill plugs into ChatGPT or Claude. Your AI plans your training, you log every set right in the chat, and it reviews your progress.">
+<meta name="twitter:image" content="https://www.ironwill.fit/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<style>
+/* THEME from the sibling project hyperstation.app (colours, Inter, pill buttons, card surfaces).
+   LAYOUT is IronWill's own: a split hero with the conversation on a phone, a week of training as a
+   timeline down the page, a setup checklist beside a sticky intro, prompts as chat bubbles. */
+:root {
+  --bg: #1a1a1a; --surface: #212121; --surface-raised: #262626; --inset: #141414;
+  --fg: #ffffff; --secondary: #dcdcdc; --muted: #979797; --dim: #6a6a6a;
+  --line: rgba(255, 255, 255, 0.08); --line-strong: rgba(255, 255, 255, 0.14);
+  --light: #f0f0f0; --on-light: #141414;
+  --accent: #3fd4a6; --accent-soft: rgba(63, 212, 166, 0.14); --red: #ef6f7b;
+  --max: 1200px; --gutter: clamp(20px, 4vw, 48px);
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--fg); }
+.wrap { width: min(100%, var(--max)); margin: 0 auto; padding: 0 var(--gutter); }
+.label { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
+/* Buttons (theme) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .2s, border-color .2s, transform .12s; }
+.btn:active { transform: scale(.97); }
+.btn-sm { height: 38px; padding: 0 17px; font-size: 13px; }
+.btn-lg { height: 48px; padding: 0 24px; font-size: 15px; }
+.btn-primary { background: var(--light); color: var(--on-light); }
+.btn-primary:hover { background: #fff; }
+.btn-secondary { color: var(--secondary); border-color: var(--line-strong); background: rgba(255, 255, 255, .03); }
+.btn-secondary:hover { border-color: rgba(255, 255, 255, .3); color: var(--fg); }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(26, 26, 26, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
+.brand-mark svg { width: 17px; height: 17px; fill: none; stroke: var(--on-light); stroke-width: 2.6; stroke-linecap: round; }
+.top nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+.top nav a.btn { color: var(--on-light); }
+.menu-btn { display: none; place-items: center; width: 40px; height: 40px; margin-right: -6px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); cursor: pointer; }
+.menu-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+.menu-btn .x, .top.open .menu-btn .bars { display: none; }
+.top.open .menu-btn .x { display: inline; }
+
+/* Hero: pitch left, the conversation on a phone right */
+/* The hero sits on a full-width gym photo, darkened to the page colour so the text and the phone
+   stay the focus, darker on the text side, fading into the page at the bottom.
+   Photo: "Black Barbel" by Victor Freitas, Pexels (free licence), img/hero-bg.jpg. */
+.hero-band { position: relative; isolation: isolate; overflow: hidden; }
+.hero-band::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(26, 26, 26, .4) 0%, rgba(26, 26, 26, .6) 65%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(26, 26, 26, .7) 0%, rgba(26, 26, 26, .2) 70%),
+    radial-gradient(60% 70% at 75% 40%, rgba(63, 212, 166, .07), transparent 70%),
+    url(img/hero-bg.jpg) center 40% / cover no-repeat; }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(28px, 4vw, 56px) clamp(64px, 8vw, 112px); }
+h1 { font-size: clamp(40px, 4.4vw, 60px); line-height: .98; letter-spacing: -.045em; font-weight: 600; margin: 18px 0 24px; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lede { color: var(--secondary); font-size: clamp(17px, 1.6vw, 19px); max-width: 33em; margin: 0 0 32px; text-wrap: pretty; }
+.ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.closing .ctas { justify-content: center; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.facts li::before { content: "✓  "; color: var(--accent); }
+.phone { justify-self: center; width: min(100%, 440px); background: #0c0c0c; border: 1px solid var(--line-strong); border-radius: 44px; padding: 14px; box-shadow: 0 50px 120px -40px rgba(0, 0, 0, .9), inset 0 1px rgba(255, 255, 255, .06); }
+.screen { background: var(--bg); border-radius: 32px; overflow: hidden; }
+.screen-top { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.screen-top i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.convo { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.me { align-self: flex-end; max-width: 82%; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 18px 18px 4px 18px; padding: 9px 14px; font-size: 14px; }
+.ai { font-size: 14px; color: var(--secondary); line-height: 1.5; }
+.ai b { color: var(--fg); font-weight: 600; }
+.embed { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
+/* One conversation that plays out: Sunday's routine, then Monday's workout, scrolling like a chat.
+   Without JS or with reduced motion it shows Monday's exchange, finished. */
+.viewport { overflow: hidden; }
+.convo .day1, .convo .day3, .thinking { display: none; }
+/* A fixed window onto the chat, short enough for a laptop screen; new messages slide in at its bottom. */
+.viewport { height: clamp(400px, 56vh, 520px); }
+.convo { position: relative; }
+.sent-by { align-self: flex-end; margin-top: -8px; font-size: 11px; color: var(--dim); }
+.review-card { background: var(--surface); padding: 10px; }
+.review .tag.next { color: var(--muted); border-color: var(--line-strong); }
+.review-card .review { gap: 7px; font-size: 12.5px; line-height: 1.45; }
+.review-card .row { padding: 9px 11px; gap: 9px; border-radius: 11px; }
+.screen.playing .convo > * { display: none; }
+.screen.playing .convo > .on { display: block; animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+.screen.playing .convo > .thinking.on { display: flex; }
+.screen.playing .convo > .when.on { display: block; }
+.screen.playing .convo > .me.on { display: block; transform-origin: right bottom; }
+.convo > .when { align-self: center; }
+.convo > .me { align-self: flex-end; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.screen.fade .viewport { opacity: 0; transition: opacity .5s; }
+.viewport { transition: opacity .5s; }
+.screen.playing .convo { transition: transform .6s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.thinking { align-items: center; gap: 9px; font-size: 13px; color: var(--muted); }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: dot 1s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.when { font-size: 11px; letter-spacing: .04em; color: var(--dim); text-transform: uppercase; font-family: var(--mono); padding-top: 4px; }
+.plan { background: var(--surface); padding: 12px 12px 10px; font-size: 12.5px; }
+.plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; }
+.plan-head b { font-size: 14px; }
+.plan-head span { color: var(--accent); font-size: 11.5px; white-space: nowrap; }
+.plan-day { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); }
+.plan-day .d { font-weight: 600; color: var(--accent); font-size: 12px; padding-top: 1px; }
+.plan-day b { display: block; font-size: 13px; margin-bottom: 2px; }
+.plan-day small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.plan-rule { border-top: 1px solid var(--line); padding-top: 9px; color: var(--secondary); font-size: 12px; }
+.plan-rule span { color: var(--accent); }
+.composer { display: flex; align-items: center; margin: 0 12px 12px; min-height: 42px; padding: 6px 6px 6px 14px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 22px; font-size: 14px; color: var(--fg); }
+.composer .ph { color: var(--dim); }
+.composer.has-text .ph { display: none; }
+.caret { width: 1.5px; height: 17px; margin-left: 1px; background: var(--accent); opacity: 0; }
+.composer.focus .caret { animation: blink 1s steps(1) infinite; }
+.composer.focus .ph { margin-left: -2px; }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+.send { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--line-strong); transition: background-color .2s; flex: none; }
+.send svg { width: 16px; height: 16px; fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.composer.has-text .send { background: var(--accent); }
+
+/* Week timeline */
+section { padding-block: clamp(72px, 9vw, 120px) 0; }
+h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.04em; font-weight: 600; margin: 12px 0 16px; text-wrap: balance; }
+.intro { color: var(--secondary); font-size: 18px; max-width: 36em; margin: 0; }
+.week { position: relative; margin-top: 56px; display: grid; gap: 28px; }
+.week::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), rgba(63, 212, 166, .1)); }
+.beat { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-left: 52px; }
+.beat > div:first-child { padding-top: 2px; }
+.beat::before { content: ""; position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.beat h3 { font-size: 26px; letter-spacing: -.03em; font-weight: 600; margin: 8px 0 10px; }
+.beat p { color: var(--muted); margin: 0 0 12px; max-width: 32em; }
+.beat .said { display: inline-block; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 8px 14px; font-size: 14px; color: var(--fg); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; min-width: 0; box-shadow: inset 0 1px rgba(255, 255, 255, .04); }
+.panel.plan { padding: 18px 20px 16px; font-size: 14px; }
+.panel.plan .plan-head b { font-size: 16px; } .panel.plan .plan-head span { font-size: 12.5px; }
+.panel.plan .plan-day { grid-template-columns: 48px minmax(0, 1fr); padding: 12px 0; }
+.panel.plan .plan-day .d { font-size: 13.5px; } .panel.plan .plan-day b { font-size: 15px; }
+.panel.plan .plan-day small { font-size: 13.5px; } .panel.plan .plan-rule { font-size: 13.5px; padding-top: 12px; }
+.prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.prog-head b { font-size: 17px; letter-spacing: -.02em; }
+.prog-head span { font-size: 12px; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.day { background: var(--inset); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; min-width: 0; }
+.day b { display: block; font-size: 13px; margin-bottom: 6px; }
+.day div { color: var(--secondary); display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-top: 1px solid var(--line); }
+.day div:first-of-type { border-top: 0; }
+.day small { color: var(--muted); white-space: nowrap; }
+.rule { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.rule em { color: var(--accent); font-style: normal; }
+.review { display: grid; gap: 10px; font-size: 14px; }
+.review .row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--inset); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.review .tag { font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.tag.up { color: var(--accent); border-color: rgba(63, 212, 166, .4); }
+.tag.hold { color: #f2c46b; border-color: rgba(242, 196, 107, .4); }
+.tag.fix { color: var(--red); border-color: rgba(239, 111, 123, .4); }
+.review .row span:last-child { color: var(--secondary); }
+.review .row b { color: var(--fg); font-weight: 600; }
+
+/* Setup */
+.setup { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+/* .wrap's own padding overrides section's, so the setup band (a section that is also .wrap) sets its top gap itself. */
+.setup { padding-top: clamp(96px, 11vw, 150px); }
+.setup-intro { position: sticky; top: 96px; }
+.switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03); margin-top: 24px; }
+.switch label { cursor: pointer; padding: 9px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.switch-in { position: absolute; opacity: 0; pointer-events: none; }
+#h-claude:checked ~ .setup .switch label[for="h-claude"], #h-chatgpt:checked ~ .setup .switch label[for="h-chatgpt"] { background: var(--light); color: var(--on-light); }
+.need { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+.need li::before { content: "•  "; color: var(--accent); }
+.checklist { list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line); }
+.checklist > li.for-claude, .checklist > li.for-chatgpt { display: none; }
+#h-claude:checked ~ .setup .checklist > li.for-claude, #h-chatgpt:checked ~ .setup .checklist > li.for-chatgpt { display: grid; }
+.checklist > li { counter-increment: s; grid-template-columns: 40px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.checklist > li::before { content: counter(s, decimal-leading-zero); font: 600 13px var(--mono); color: var(--accent); padding-top: 4px; }
+.checklist h3 { font-size: 19px; letter-spacing: -.02em; font-weight: 600; margin: 0 0 8px; }
+.checklist p { color: var(--secondary); margin: 0 0 10px; font-size: 15px; }
+.checklist p:last-child { margin-bottom: 0; }
+.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 12px; font-size: 13px; }
+.path span { background: var(--inset); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; }
+.path i { color: var(--dim); font-style: normal; }
+.fields { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 12px; align-items: center; margin: 4px 0 12px; font-size: 14px; }
+.fields b { color: var(--muted); font-weight: 500; }
+.copy { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.copy code { flex: 1; min-width: 0; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 13px var(--mono); color: var(--secondary); overflow-wrap: anywhere; }
+.cbtn { font: 500 12px var(--sans); height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--secondary); cursor: pointer; flex: none; }
+.cbtn.done { background: var(--accent); color: var(--on-light); border-color: var(--accent); }
+.note { font-size: 14px !important; color: var(--muted) !important; }
+.shots { display: flex; gap: 10px; margin-top: 12px; }
+.shots img { width: 150px; border-radius: 12px; border: 1px solid var(--line-strong); }
+
+/* Prompts as bubbles */
+.bubbles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+.bubbles button { font: 500 15px var(--sans); color: var(--fg); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 10px 16px; cursor: pointer; }
+.bubbles button:hover { border-color: var(--line-strong); }
+.bubbles button { transition: border-color .35s ease, box-shadow .35s ease; }
+.bubbles button.copied { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(63, 212, 166, .18); }
+/* "Copied" toast: the bubble keeps its words; this says what happened and what to do next. */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; align-items: center; gap: 8px;
+  background: var(--light); color: var(--on-light); font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45); transform: translate(-50%, 8px) scale(.96); opacity: 0; pointer-events: none;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+@media (prefers-reduced-motion: reduce) { .toast { transform: translate(-50%, 0); transition: opacity .2s; } }
+.toast svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hint { color: var(--dim); font-size: 13px; margin-top: 14px; }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+.faq div { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; }
+.faq b { display: block; font-size: 16px; margin-bottom: 6px; letter-spacing: -.01em; }
+.faq p { color: var(--muted); margin: 0; font-size: 15px; }
+
+/* Closing + footer */
+.closing { margin-top: clamp(40px, 5vw, 64px); background: var(--surface); border: 1px solid var(--line); border-radius: 32px; padding: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; text-align: center; }
+.closing h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); }
+footer { color: var(--dim); font-size: 13px; padding: 40px 0 56px; }
+footer p { margin: 0 0 6px; }
+footer a { color: var(--muted); }
+
+
+/* For gyms */
+.gyms { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: 44px; }
+.tag-pill { display: inline-block; font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(63,212,166,.4); border-radius: 999px; padding: 4px 10px; margin-left: 10px; vertical-align: middle; }
+.feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.feat li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.feat li::before { content: "✓"; width: 28px; height: 28px; border-radius: 9px; background: var(--accent-soft); border: 1px solid rgba(63,212,166,.3); color: var(--accent); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.feat b { display: block; font-size: 16px; letter-spacing: -.01em; margin-bottom: 2px; }
+.feat span { color: var(--muted); font-size: 15px; }
+.gym-mock { display: grid; gap: 12px; }
+.dash-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.dash-head b { font-size: 15px; }
+.dash-head span { font-size: 12px; color: var(--muted); }
+.member { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.member:first-of-type { border-top: 0; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-raised); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--secondary); }
+.member small { display: block; color: var(--muted); font-size: 12px; }
+.flags { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.flag { font: 600 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.flag.pr { color: var(--accent); border-color: rgba(63,212,166,.4); }
+.flag.miss { color: #f2c46b; border-color: rgba(242,196,107,.4); }
+.flag.idle { color: var(--red); border-color: rgba(239,111,123,.4); }
+.consent .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.consent .row:first-of-type { border-top: 0; }
+.seg { display: inline-flex; background: var(--inset); border: 1px solid var(--line); border-radius: 999px; padding: 2px; font-size: 11px; }
+.seg i { font-style: normal; padding: 3px 8px; border-radius: 999px; color: var(--muted); }
+.seg i.on { background: var(--light); color: var(--on-light); font-weight: 600; }
+.gym-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.fine-print { color: var(--dim); font-size: 13px; margin-top: 14px; }
+@media (max-width: 900px) { .gyms { grid-template-columns: 1fr; } }
+
+@media (max-width: 900px) {
+  .hero, .setup { grid-template-columns: 1fr; }
+  .setup-intro { position: static; }
+  .beat { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: 1fr; }
+  /* Phone header: logo + a menu button; the links drop down below the bar. */
+  .menu-btn { display: grid; }
+  .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .4);
+    padding: 4px max(5vw, 16px, env(safe-area-inset-right, 0px)) 18px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+  .top.open nav { display: flex; }
+  .top nav a:not(.btn) { font-size: 16px; color: var(--secondary); padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .top nav a.btn { margin-top: 16px; height: 46px; font-size: 15px; }
+  .top nav a[aria-current] { color: var(--accent); }
+}
+@media (max-width: 560px) {
+  .days { grid-template-columns: 1fr; }
+  .fields { grid-template-columns: 1fr; }
+  .beat { padding-left: 40px; }
+  .shots img { width: calc(50% - 5px); }
+}
+
+/* "Tick sets right in the chat": an HTML copy of the in-chat log page (mcp/src/ui/log.html),
+   played on a loop: Start, tick each bench set, Finish, saved. Fixed height, so the page never
+   moves while it plays. */
+.panel.lpanel { padding: 12px; }
+.lp { position: relative; height: 430px; overflow: hidden; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; }
+.lp-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.lp-top > div { flex: 1; min-width: 0; }
+.lp-top b { display: block; font-size: 17px; letter-spacing: -.01em; }
+.lp-top small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.lp-btn { display: inline-grid; place-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: #0c1f19; font-weight: 600; font-size: 14px; }
+.lp-btn.ghost { background: var(--surface-raised); color: var(--fg); }
+.lp-body { padding: 4px 14px 0; }
+.lp-ex { padding: 12px 0 4px; border-bottom: 1px solid var(--line); }
+.lp-ex h4 { margin: 0; font-size: 15.5px; letter-spacing: -.01em; }
+.lp-why { margin: 2px 0 6px; color: var(--muted); font-size: 12.5px; }
+.lp-why i { color: var(--accent); font-style: normal; }
+.lp table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.lp th { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; padding: 0 2px; }
+.lp th:first-child, .lp td:first-child { width: 34px; }
+.lp th.tg, .lp td.tg { text-align: left; }
+.lp td { padding: 0 2px; text-align: center; }
+.lp td.tg { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp .no { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--surface-raised); font-weight: 600; font-size: 13px; }
+.lp .in { display: inline-grid; place-items: center; width: 100%; max-width: 72px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--inset); color: var(--dim); font-size: 15px; font-variant-numeric: tabular-nums; transition: color .2s, background .2s, border-color .2s; }
+.lp .tick { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--surface-raised); transition: background .2s; }
+.lp .tick svg { width: 17px; height: 17px; stroke: var(--muted); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lp tr.done .tick { background: var(--accent); }
+.lp tr.done .tick svg { stroke: #0c1f19; }
+.lp tr.done .in { border-color: transparent; background: transparent; color: var(--fg); font-weight: 600; }
+.lp .rp { display: none; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 999px; background: var(--accent); color: #0c1f19; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lp .rp svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.lp tr.resting .tgt { display: none; }
+.lp tr.resting .rp { display: inline-flex; }
+/* A finger's tap: a ring that grows and fades on what was pressed. */
+.lp .tap { position: relative; }
+.lp .tap::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--accent); animation: lp-tap .5s ease-out forwards; pointer-events: none; }
+@keyframes lp-tap { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.25); } }
+.lp-ask { margin: 10px 14px 0; padding: 12px; border-radius: 10px; background: var(--surface); font-size: 13px; }
+.lp-ask b { display: block; font-size: 14px; margin-bottom: 2px; }
+.lp-ask > span { color: var(--secondary); }
+.lp-ask .row2 { display: flex; gap: 8px; margin-top: 10px; }
+.lp-btn { white-space: nowrap; }
+.lp-ask .row2 { flex-wrap: wrap; }
+.lp-ask .lp-btn { flex: 1 1 120px; padding: 0 10px; font-size: 13.5px; }
+.lp-done { position: absolute; inset: 0; display: grid; align-content: center; padding: 18px; background: var(--bg); text-align: center; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.lp.saved .lp-done { opacity: 1; }
+.lp-done b { display: block; font-size: 20px; margin-bottom: 4px; }
+.lp-done > span { color: var(--muted); font-size: 13.5px; }
+.lp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.lp-stats div { background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; }
+.lp-stats strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.lp-stats span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.lp-done p { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; }
+
+
+/* Hero: the chat plays inside a Claude-style app window (sidebar + conversation), so it reads
+   at a glance as "this happens in the AI app you already use". App-like colours and layout and
+   the name as plain text, no official logo or exact copy (the footer says we're not affiliated). */
+.phone.cw { width: min(100%, 700px); display: grid; grid-template-columns: 132px minmax(0, 1fr); padding: 0; border-radius: 18px; border-color: rgba(255, 255, 255, .12); background: #1f1e1d; overflow: hidden; }
+.cw-side { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: #1f1e1d; border-right: 1px solid rgba(255, 255, 255, .06); }
+.cw-side .nm { font-family: Georgia, "Times New Roman", serif; font-size: 19px; color: #f1efe8; margin: 0 6px 14px; }
+.cw-side span:not(.nm) { color: #c9c6bd; font-size: 13px; padding: 5px 8px; border-radius: 8px; }
+.cw-side .nm + span { background: rgba(255, 255, 255, .06); }
+.cw-side small { color: #85827a; font-size: 11.5px; margin: 16px 8px 4px; }
+.cw-side i { display: block; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .07); margin: 7px 8px 0; }
+.phone.cw .screen { border-radius: 0; background: #262624; min-width: 0; }
+/* Fixed window height: when the typed prompt wraps to a second line the input grows into the
+   conversation area, not the page (the window never changes height while it plays). */
+.phone.cw .screen { display: flex; flex-direction: column; height: calc(clamp(400px, 56vh, 520px) + 112px); }
+.phone.cw .viewport { flex: 1; min-height: 0; height: auto; }
+.phone.cw .composer { flex: none; }
+.phone.cw .screen-top { justify-content: flex-start; color: #c9c6bd; border-bottom-color: rgba(255, 255, 255, .06); }
+.phone.cw .screen-top i { display: none; }
+.phone.cw .me { background: #141413; border-color: rgba(255, 255, 255, .07); }
+.phone.cw .composer { background: #30302e; border-color: rgba(255, 255, 255, .08); }
+.phone.cw .think-label { color: #e08a6b; }
+.cw-mob { display: none; }
+@media (max-width: 600px) { .phone.cw { grid-template-columns: minmax(0, 1fr); } .cw-side { display: none; } .cw-mob { display: inline; font-family: Georgia, "Times New Roman", serif; font-size: 16px; color: #f1efe8; margin-right: 6px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><span>Iron<span style="color:var(--accent)">Will</span></span></a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav id="site-nav"><a href="#top">How it works</a><a href="gyms/">For gyms</a><a href="setup/">Set up</a><a href="faq/">FAQ</a><a class="btn btn-primary btn-sm" href="https://app.ironwill.fit" target="_blank" rel="noopener">Get started</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero-band"><div class="wrap hero">
+  <div>
+    <span class="label">For ChatGPT and Claude</span>
+    <h1>Train with the AI<br><span>you already use,</span><br>at no extra cost.</h1>
+    <p class="lede">IronWill turns your ChatGPT or Claude into a strength coach that remembers every set. Plan, log and review your training, all in the chat.</p>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="setup/">Set it up in 5 minutes</a><a class="btn btn-secondary btn-lg" href="https://app.ironwill.fit" target="_blank" rel="noopener">Open app</a></div>
+    <ul class="facts"><li>Free beta</li><li>Works on your phone</li></ul>
+  </div>
+  <div class="phone cw" aria-label="A Claude-style chat: you tell your AI about yourself and ask for a 3-day program, then for today's workout, and the IronWill log page appears in the chat">
+    <aside class="cw-side" aria-hidden="true"><span class="nm">Claude</span><span>New chat</span><span>Projects</span><small>Recents</small><i></i><i style="width:72%"></i><i style="width:84%"></i><i style="width:60%"></i></aside>
+    <div class="screen">
+      <div class="screen-top"><i></i><span class="cw-mob">Claude</span>Training with IronWill</div>
+      <div class="viewport"><div class="convo">
+        <div class="when day1">Sunday</div>
+        <div class="me day1">I&#39;m a guy, 175 cm and 70 kg, and I&#39;ve barely trained. Build me a 3-day gym program to build muscle.</div>
+        <div class="thinking" data-t="1" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+        <div class="ai day1"><b>Done: Push / Pull / Legs.</b> Saved to IronWill. When you hit the top of the range on every set, the weight goes up.</div>
+        <div class="embed plan day1">
+          <div class="plan-head"><b>Push / Pull / Legs</b><span>3 days · saved</span></div>
+          <div class="plan-day"><span class="d">Mon</span><div><b>Push</b><small>Bench press 4×6–8 · Incline bench 3×8–10 · DB overhead press 3×8–10 · Lateral raise 3×12–15</small></div></div>
+          <div class="plan-day"><span class="d">Wed</span><div><b>Pull</b><small>Pull-up 4×6–10 · Barbell row 4×6–10 · Face pull 3×12–15 · Curl 3×8–12</small></div></div>
+          <div class="plan-day"><span class="d">Fri</span><div><b>Legs</b><small>Squat 4×5–8 · Romanian deadlift 3×8–10 · Leg press 3×10–12 · Calf raise 3×12–15</small></div></div>
+          <div class="plan-rule"><span>↑</span> Top of the range on every set → add weight</div>
+        </div>
+        <div class="when day2">Monday · at the gym</div>
+        <div class="me day2">Let's work out now</div>
+        <div class="thinking" data-t="2" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+        <div class="ai day2"><b>Push Day.</b> Bench 4 × 8 at 77.5 kg: you got every rep last time, so it goes up 2.5 kg. Log it below.</div>
+        <div class="embed day2"><img src="img/log-page.png" alt="The IronWill log page in the chat: bench press sets with targets and the reason for each" width="1000" height="1280"></div>
+        <div class="when day3">Last set done · Finish</div>
+        <div class="me day3">I just finished Push Day. Please review it.</div>
+        <div class="sent-by day3">Sent by the log page</div>
+        <div class="thinking" data-t="3" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="think-label">Thinking</span></div>
+        <div class="ai day3"><b>Saved. Solid session.</b> Here's what changes next time:</div>
+        <div class="embed review-card day3"><div class="review">
+          <div class="row"><span class="tag up">Up</span><span><b>Bench 77.5 × 8, 8, 8, 8.</b> Every rep. Next time 80.</span></div>
+          <div class="row"><span class="tag hold">Hold</span><span><b>Incline 57.5 × 10, 10, 8.</b> Last set short. Same weight.</span></div>
+          <div class="row"><span class="tag next">Next</span><span><b>Pull Day, Wednesday.</b> I'll have it ready.</span></div>
+        </div></div>
+      </div></div>
+      <div class="composer" aria-hidden="true"><span class="typed"></span><span class="caret"></span><span class="ph">Reply to your coach…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+    </div>
+  </div>
+</div></div>
+
+<section id="week"><div class="wrap">
+  <span class="label">How it works</span>
+  <h2>A week of training,<br>in one chat</h2>
+
+  <div class="week">
+    <div class="beat">
+      <div><span class="label">Sunday · plan</span><h3>Your program, written with you</h3>
+        <p>Tell your AI your goal and schedule. It builds a program and saves it.</p>
+        <span class="said">I&#39;m a guy, 175 cm and 70 kg, and I&#39;ve barely trained. Build me a 3-day gym program to build muscle.</span></div>
+      <div class="panel plan">
+        <div class="plan-head"><b>Push / Pull / Legs</b><span>3 days · saved</span></div>
+        <div class="plan-day"><span class="d">Mon</span><div><b>Push</b><small>Bench press 4×6–8 · Incline bench 3×8–10 · DB overhead press 3×8–10 · Lateral raise 3×12–15</small></div></div>
+        <div class="plan-day"><span class="d">Wed</span><div><b>Pull</b><small>Pull-up 4×6–10 · Barbell row 4×6–10 · Face pull 3×12–15 · Curl 3×8–12</small></div></div>
+        <div class="plan-day"><span class="d">Fri</span><div><b>Legs</b><small>Squat 4×5–8 · Romanian deadlift 3×8–10 · Leg press 3×10–12 · Calf raise 3×12–15</small></div></div>
+        <div class="plan-rule"><span>↑</span> Top of the range on every set → add weight</div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Monday · log</span><h3>Tick sets right in the chat</h3>
+        <p>Ask for your workout. A log page opens in the chat; tick sets as you go.</p>
+        <span class="said">Let's work out now</span></div>
+      <div class="panel lpanel"><div class="lp" role="img" aria-label="The IronWill log page in the chat: tap Start, tick each bench press set, then Finish and save">
+        <div class="lp-top"><div><b>Push Day</b><small class="lp-clock">Mon · Jul 27</small></div><span class="lp-btn lp-main">Start</span></div>
+        <div class="lp-askslot"></div>
+        <div class="lp-body">
+          <div class="lp-ex"><h4>Barbell bench press</h4><p class="lp-why"><i>↑</i> Every rep last time. 2.5 kg more.</p>
+            <table class="lp-bench"><thead><tr><th>Set</th><th class="tg">Target</th><th>kg</th><th>Reps</th><th></th></tr></thead><tbody><tr><td><span class="no">1</span></td><td class="tg"><span class="tgt">77.5 × 8</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">77.5</span></td><td><span class="in">8</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td><span class="no">2</span></td><td class="tg"><span class="tgt">77.5 × 8</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">77.5</span></td><td><span class="in">8</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td><span class="no">3</span></td><td class="tg"><span class="tgt">77.5 × 8</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">77.5</span></td><td><span class="in">8</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td><span class="no">4</span></td><td class="tg"><span class="tgt">77.5 × 8</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">77.5</span></td><td><span class="in">8</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr></tbody></table></div>
+          <div class="lp-ex"><h4>Barbell incline bench press</h4><p class="lp-why"><i>↑</i> Every rep last time. 2.5 kg more.</p>
+            <table><thead><tr><th>Set</th><th class="tg">Target</th><th>kg</th><th>Reps</th><th></th></tr></thead><tbody><tr><td><span class="no">1</span></td><td class="tg"><span class="tgt">57.5 × 10</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">57.5</span></td><td><span class="in">10</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td><span class="no">2</span></td><td class="tg"><span class="tgt">57.5 × 10</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">57.5</span></td><td><span class="in">10</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td><span class="no">3</span></td><td class="tg"><span class="tgt">57.5 × 10</span><span class="rp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>1:58</span></span></td><td><span class="in">57.5</span></td><td><span class="in">10</span></td><td><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr></tbody></table></div>
+        </div>
+        <div class="lp-done"><div><b>Workout saved</b><span>Push Day · in your history</span>
+          <div class="lp-stats"><div><strong class="lp-time">0:00</strong><span>Time</span></div><div><strong>4</strong><span>Sets</span></div><div><strong>2,480</strong><span>kg</span></div></div>
+          <p>Your coach is reviewing it in the chat.</p></div></div>
+      </div></div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Monday · review</span><h3>A real review, set by set</h3>
+        <p>Tap Finish. Your AI reviews every set and tells you what changes next time.</p>
+        <span class="said">I just finished Push Day. Please review it.</span></div>
+      <div class="panel"><div class="review">
+        <div class="row"><span class="tag up">Up</span><span><b>Bench 77.5 × 8, 8, 8, 8.</b> Every rep. Next time 80.</span></div>
+        <div class="row"><span class="tag hold">Hold</span><span><b>Incline 57.5 × 10, 10, 8.</b> Last set short. Same weight.</span></div>
+        <div class="row"><span class="tag next">Next</span><span><b>Pull Day, Wednesday.</b> I'll have it ready.</span></div>
+      </div></div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Today · set up</span><h3>Set it up in 5 minutes</h3>
+        <p>Add IronWill to Claude or ChatGPT. Once, and you're done.</p>
+        <a class="btn btn-primary btn-sm" href="setup/">Set it up</a></div>
+    </div>
+
+    <div class="beat">
+      <div><span class="label">Any time · the full app</span><h3>Everything else, in your browser</h3>
+        <p>History, a muscle map, 1RM curves and 5,600 exercises, all in the full IronWill app.</p>
+        <a class="btn btn-secondary btn-sm" href="https://app.ironwill.fit" target="_blank" rel="noopener">Open app</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Just talk</span>
+  <h2>Say it like you would to a coach</h2>
+  <div class="bubbles">
+    <button type="button" data-copy="Show my workout">Show my workout</button>
+    <button type="button" data-copy="The leg press is taken, swap it">The leg press is taken, swap it</button>
+    <button type="button" data-copy="Add one more set of curls">Add one more set of curls</button>
+    <button type="button" data-copy="I can't train today, skip it">I can't train today, skip it</button>
+    <button type="button" data-copy="Review my last 4 weeks">Review my last 4 weeks</button>
+    <button type="button" data-copy="How do I do a Romanian deadlift?">How do I do a Romanian deadlift?</button>
+    <button type="button" data-copy="My shoulder hurts on bench, adjust my plan">My shoulder hurts on bench, adjust my plan</button>
+    <button type="button" data-copy="Change my program to 4 days a week">Change my program to 4 days a week</button>
+    <button type="button" data-copy="How is my bench progressing?">How is my bench progressing?</button>
+  </div>
+  <p class="hint">Tap one to copy it.</p>
+  <div class="closing"><h2>Your next workout is one sentence away.</h2><div class="ctas"><a class="btn btn-primary btn-lg" href="setup/">Set it up in 5 minutes</a><a class="btn btn-secondary btn-lg" href="https://app.ironwill.fit" target="_blank" rel="noopener">Open app</a></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Free. Not affiliated with OpenAI or Anthropic. Not medical advice. · <a href="gyms/">For gyms &amp; trainers</a></p>
+</div></footer>
+
+<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-copy]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+  if (b.closest('.bubbles')) {
+    // A prompt bubble keeps its words: outline it and say so in a toast.
+    document.querySelectorAll('.bubbles .copied').forEach(x => x.classList.remove('copied'));
+    b.classList.add('copied');
+    let t = document.querySelector('.toast');
+    if (!t) {
+      t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+      t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copied</span>';
+      document.body.append(t);
+    }
+    requestAnimationFrame(() => t.classList.add('show'));
+    clearTimeout(t._h); t._h = setTimeout(() => { t.classList.remove('show'); b.classList.remove('copied'); }, 1800);
+    return;
+  }
+  const label = b.textContent;
+  b.textContent = 'Copied'; b.classList.add('done');
+  setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1400);
+});
+</script>
+<script>
+// Phone menu: the button opens the dropdown; a link, Escape or a tap outside closes it.
+(() => {
+  const top = document.querySelector('.top'), b = top.querySelector('.menu-btn');
+  const set = open => { top.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!top.classList.contains('open')); });
+  top.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+// Hero phone: one chat on a loop. Sunday the AI sets up a routine; Monday, in the same chat, it
+// opens the log page. New messages push older ones up, like a chat app.
+(() => {
+  const screen = document.querySelector('.phone .screen');
+  if (!screen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vp = screen.querySelector('.viewport'), convo = vp.firstElementChild, items = [...convo.children];
+  const box = screen.querySelector('.composer'), typed = box.querySelector('.typed');
+  const pick = sel => convo.querySelector(sel);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(screen);
+  // Newest message at the bottom: slide the whole conversation up by whatever overflows.
+  const slide = y => { convo.style.transform = `translateY(${-Math.max(0, y)}px)`; };
+  const toBottom = () => slide(convo.offsetHeight - vp.clientHeight);
+  // A message taller than the window shows from its top, with the line before it (the AI's words).
+  const showTop = el => { const a = el.previousElementSibling || el; slide(Math.min(convo.offsetHeight - vp.clientHeight, a.offsetTop - 14)); };
+  const show = el => { el.classList.add('on'); if (el.offsetHeight > vp.clientHeight * .6) showTop(el); else toBottom(); };
+  const hide = el => el.classList.remove('on');
+  async function type(text) {
+    box.classList.add('focus');
+    await wait(450);
+    for (let k = 1; k <= text.length; k++) { typed.textContent = text.slice(0, k); box.classList.add('has-text'); await wait(18 + Math.random() * 28); }
+    await wait(300);
+    typed.textContent = ''; box.classList.remove('has-text', 'focus');
+  }
+  async function exchange(day, text, working, typed = true) {
+    if (typed) await type(text);
+    show(pick(`.me.${day}`));
+    const by = pick(`.sent-by.${day}`); if (by) show(by);
+    await wait(450);
+    const th = pick(`.thinking[data-t="${day.slice(-1)}"]`), label = th.querySelector('.think-label');
+    label.textContent = 'Thinking'; show(th);
+    await wait(1200); label.textContent = working;
+    await wait(1300); hide(th);
+    show(pick(`.ai.${day}`));
+    await wait(650); show(pick(`.embed.${day}`));
+  }
+  async function loop() {
+    for (;;) {
+      while (!visible || document.hidden) await wait(500);
+      items.forEach(hide); convo.style.transition = 'none'; toBottom(); convo.offsetHeight; convo.style.transition = ''; screen.classList.remove('fade');
+      await wait(300);
+      show(pick('.when.day1'));
+      await exchange('day1', "I'm a guy, 175 cm and 70 kg, and I've barely trained. Build me a 3-day gym program to build muscle.", 'Saving your routine');
+      await wait(3200);
+      show(pick('.when.day2'));
+      await wait(500);
+      await exchange('day2', "Let's work out now", 'Opening your workout');
+      await wait(2200); toBottom();   // read down the log page
+      await wait(2600);
+      // Finish on the log page saves the workout and posts this message itself: no typing.
+      show(pick('.when.day3'));
+      await wait(600);
+      await exchange('day3', '', 'Reviewing your workout', false);
+      await wait(6000);
+      screen.classList.add('fade'); await wait(550);
+    }
+  }
+  screen.classList.add('playing');
+  addEventListener('resize', toBottom);
+  loop();
+})();
+</script>
+<script>
+// "Tick sets right in the chat": the log page plays a workout on a loop while it is on screen.
+// Start, tick the four bench sets (each starts the rest timer on the next row), Finish; the incline
+// sets are left, so it asks "Finish early?" as the real page does, then shows the saved card.
+(() => {
+  const lp = document.querySelector('.lpanel .lp');
+  if (!lp) return;
+  const main = lp.querySelector('.lp-main'), clockEl = lp.querySelector('.lp-clock'), slot = lp.querySelector('.lp-askslot');
+  const rows = [...lp.querySelectorAll('.lp-bench tbody tr')], timeEl = lp.querySelector('.lp-time');
+  const still = () => { rows.slice(0, 2).forEach(r => r.classList.add('done')); rows[2].classList.add('resting'); main.textContent = 'Finish'; clockEl.textContent = '14:05'; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return still();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .4 }).observe(lp);
+  const tap = el => { el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); };
+  // The workout clock runs fast: about two minutes per second of animation.
+  let t0 = 0, clockTm = 0, rest = 0, restTm = 0, restRow = null;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const tickClock = () => { clockEl.textContent = fmt((Date.now() - t0) / 1000 * 120); };
+  const restIn = r => {
+    if (restRow) restRow.classList.remove('resting');
+    clearInterval(restTm); restRow = r; if (!r) return;
+    rest = 120; r.classList.add('resting'); const v = r.querySelector('.rp span');
+    v.textContent = fmt(rest); restTm = setInterval(() => { rest = Math.max(0, rest - 7); v.textContent = fmt(rest); }, 100);
+  };
+  const reset = () => {
+    clearInterval(clockTm); restIn(null);
+    rows.forEach(r => r.classList.remove('done', 'resting'));
+    slot.innerHTML = ''; lp.classList.remove('saved');
+    main.textContent = 'Start'; clockEl.textContent = 'Mon · Jul 27';
+  };
+  async function play() {
+    reset(); await wait(1000);
+    tap(main); await wait(250);
+    main.textContent = 'Finish'; t0 = Date.now(); tickClock(); clockTm = setInterval(tickClock, 250);
+    await wait(900);
+    for (let i = 0; i < rows.length; i++) {
+      const tk = rows[i].querySelector('.tick');
+      tap(tk); await wait(200);
+      rows[i].classList.add('done'); rows[i].classList.remove('resting');
+      restIn(rows[i + 1] || null);
+      await wait(1300);
+    }
+    restIn(null);
+    tap(main); await wait(300);
+    slot.innerHTML = '<div class="lp-ask"><b>Finish early?</b><span>3 sets still unticked. They won\'t be saved.</span><div class="row2"><span class="lp-btn ghost">Keep going</span><span class="lp-btn lp-save">Finish and save</span></div></div>';
+    await wait(1500);
+    tap(slot.querySelector('.lp-save')); await wait(350);
+    clearInterval(clockTm); timeEl.textContent = clockEl.textContent; lp.classList.add('saved');
+    await wait(3200);
+  }
+  (async () => { for (;;) { while (!visible) await wait(300); await play(); } })();
+})();
+</script>
+</body>
+</html>

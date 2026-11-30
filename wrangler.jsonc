@@ -1,0 +1,17 @@
+// The landing page (site/) as a static-assets Cloudflare Worker: no script, just files.
+// Deploy: npx wrangler deploy. Live on www.ironwill.fit and ironwill.fit.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ironwill-site",
+  "compatibility_date": "2026-11-01",
+  // Served on the brand domain (Cloudflare makes the DNS records and certificates).
+  "routes": [
+    { "pattern": "www.ironwill.fit", "custom_domain": true },
+    { "pattern": "ironwill.fit", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
